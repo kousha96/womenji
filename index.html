@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Wo Men Ji — Best Buy CA Scanner</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wo Men Ji" />
+  <meta name="theme-color" content="#16a34a" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --card2: #eef2f6;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --intel-bg: #dcfce7; --intel-fg: #14532d; --intel-ac: #16a34a;
+      --amd-bg: #fef9c3;   --amd-fg: #713f12;   --amd-ac: #ca8a04;
+      --snap-bg: #fee2e2;  --snap-fg: #7f1d1d;  --snap-ac: #dc2626;
+      --apple-bg: #dbeafe; --apple-fg: #1e3a8a; --apple-ac: #2563eb;
+      --mtk-bg: #f3e8ff;   --mtk-fg: #581c87;   --mtk-ac: #9333ea;
+      --unk-bg: #e2e8f0;   --unk-fg: #334155;   --unk-ac: #64748b;
+    }
+    html.dark {
+      --bg: #0b1116;
+      --card: #121a21;
+      --card2: #19232c;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #26323d;
+      --intel-bg: #052e16; --intel-fg: #bbf7d0; --intel-ac: #22c55e;
+      --amd-bg: #422006;   --amd-fg: #fef08a;   --amd-ac: #eab308;
+      --snap-bg: #450a0a;  --snap-fg: #fecaca;  --snap-ac: #ef4444;
+      --apple-bg: #172554; --apple-fg: #bfdbfe; --apple-ac: #3b82f6;
+      --mtk-bg: #3b0764;   --mtk-fg: #e9d5ff;   --mtk-ac: #a855f7;
+      --unk-bg: #1e293b;   --unk-fg: #cbd5e1;   --unk-ac: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      background: var(--bg); color: var(--fg);
+      padding: env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 24px) 12px;
+      max-width: 1080px; margin-inline: auto;
+    }
+    .topbar { display: flex; align-items: center; gap: 8px; padding: 10px 0; flex-wrap: wrap; }
+    .topbar h1 { margin: 0; font-size: 20px; font-weight: 800; flex: 1; min-width: 140px; }
+    button, select, input, textarea { font: inherit; color: inherit; }
+    .btn {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 999px;
+      padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 40px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--intel-ac); color: #fff; border-color: var(--intel-ac); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+    .pill-stat {
+      border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer;
+      border: 1.5px solid transparent; font-weight: 700;
+    }
+    .pill-stat .lbl { font-size: 11px; opacity: 0.85; display: block; }
+    .pill-stat .num { font-size: 18px; font-variant-numeric: tabular-nums; }
+    .INTEL { background: var(--intel-bg); color: var(--intel-fg); border-color: var(--intel-ac); }
+    .AMD { background: var(--amd-bg); color: var(--amd-fg); border-color: var(--amd-ac); }
+    .SNAPDRAGON { background: var(--snap-bg); color: var(--snap-fg); border-color: var(--snap-ac); }
+    .APPLE { background: var(--apple-bg); color: var(--apple-fg); border-color: var(--apple-ac); }
+    .MEDIATEK { background: var(--mtk-bg); color: var(--mtk-fg); border-color: var(--mtk-ac); }
+    .UNKNOWN, .PROTECTION_PLAN, .FINANCING { background: var(--unk-bg); color: var(--unk-fg); border-color: var(--unk-ac); }
+    .row-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+    }
+    .row-card.verified { border-width: 2px; }
+    .bar { width: 6px; align-self: stretch; border-radius: 4px; flex-shrink: 0; }
+    .chk {
+      width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border);
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0; font-weight: 800;
+    }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .row-main { flex: 1; min-width: 0; }
+    .row-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-right { text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+    .search {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px;
+    }
+    .tally-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+    .kpi { background: rgba(255,255,255,0.45); border-radius: 10px; padding: 7px 9px; }
+    html.dark .kpi { background: rgba(0,0,0,0.28); }
+    .kpi .k { font-size: 11px; opacity: 0.78; }
+    .kpi .v { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .brand-pill { display: inline-block; background: rgba(255,255,255,0.45); border-radius: 8px; padding: 3px 7px; font-size: 11px; margin: 2px 4px 2px 0; font-weight: 600; }
+    html.dark .brand-pill { background: rgba(0,0,0,0.3); }
+    .progress { height: 6px; background: var(--card2); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress > div { height: 100%; background: var(--intel-ac); transition: width 0.25s; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; width: 100%; max-width: 520px; }
+    textarea { width: 100%; min-height: 120px; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    a.bb-link { font-size: 11px; font-weight: 700; color: inherit; text-decoration: none; border: 1px solid currentColor; padding: 2px 7px; border-radius: 999px; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>Wo Men Ji</h1>
+    <select id="workspaceSel" class="btn">
+      <option value="INTEL">Intel</option>
+      <option value="GOOGLE">Google</option>
+      <option value="APPLE">Apple</option>
+    </select>
+    <button id="themeBtn" class="btn" type="button">Theme</button>
+    <button id="syncBtn" class="btn" type="button">Sync SKUs</button>
+    <button id="settingsBtn" class="btn" type="button">API Key</button>
+    <button id="exportBtn" class="btn" type="button">Export</button>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <label class="btn btn-primary" style="flex:1; justify-content:center;">
+        Scan Till Photo(s)
+        <input id="photoInput" type="file" accept="image/*" multiple hidden />
+      </label>
+      <button id="pasteBtn" class="btn" type="button">Paste Text</button>
+      <button id="skuBtn" class="btn" type="button">+ SKU</button>
+    </div>
+    <div id="statusBar" style="font-size:12px; color:var(--muted); margin-top:8px;">Ready — 110 verified Best Buy CA SKUs baked in.</div>
+    <div id="progWrap" class="progress" style="display:none;"><div id="progFill" style="width:0%"></div></div>
+  </div>
+
+  <div id="strip" class="strip"></div>
+  <div id="tallyCard" class="card INTEL" style="display:none;"></div>
+
+  <div class="filters" id="filterBar"></div>
+  <input id="searchBox" class="search" type="search" placeholder="Filter SKU, model, or processor…" />
+  <div id="resultsList"></div>
+
+  <div id="pasteModal" class="modal-bg">
+    <div class="modal">
+      <h3 style="margin-top:0;">Paste Report Text</h3>
+      <textarea id="pasteArea" placeholder="Paste Best Buy till report lines…"></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+        <button id="pasteCancel" class="btn" type="button">Cancel</button>
+        <button id="pasteGo" class="btn btn-primary" type="button">Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal-bg">
+    <div class="modal">
+      <h3 style="margin-top:0;">Gemini AI Vision Key</h3>
+      <p style="font-size:13px; color:var(--muted);">Pre-configured for photo scanning. You can paste a different key anytime:</p>
+      <input id="apiKeyInput" class="search" style="border-radius:10px;" type="password" placeholder="Gemini API key" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button id="settingsCancel" class="btn" type="button">Close</button>
+        <button id="settingsSave" class="btn btn-primary" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="skus.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

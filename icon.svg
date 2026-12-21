@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <rect x="36" y="36" width="440" height="440" rx="92" fill="none" stroke="#22c55e" stroke-width="20"/>
+  <text x="256" y="290" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="168" font-weight="800" fill="#22c55e" text-anchor="middle">WMJ</text>
+  <circle cx="140" cy="390" r="18" fill="#22c55e"/>
+  <circle cx="217" cy="390" r="18" fill="#eab308"/>
+  <circle cx="295" cy="390" r="18" fill="#ef4444"/>
+  <circle cx="372" cy="390" r="18" fill="#3b82f6"/>
+</svg>
