@@ -1,6 +1,6 @@
 {
-  "versionCode": 32,
-  "versionName": "4.7.0",
+  "versionCode": 34,
+  "versionName": "4.8.0",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Live SKU Sync from GitHub + In-App APK Updater + 110 verified Best Buy CA SKUs"
+  "notes": "Stability & 120fps scroll fix (eliminates duplicate-key crashes, hardens WebView, removes double top bar gap)"
 }
