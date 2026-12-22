@@ -1,6 +1,6 @@
 {
-  "versionCode": 34,
-  "versionName": "4.8.0",
+  "versionCode": 35,
+  "versionName": "4.9.0",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Stability & 120fps scroll fix (eliminates duplicate-key crashes, hardens WebView, removes double top bar gap)"
+  "notes": "Chromebook & Apple processor breakdowns, exact .99 pricing, 0007 Desktops support, CSV export & 2-week comparison"
 }

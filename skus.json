@@ -6,7 +6,7 @@
     "chip": "APPLE",
     "detail": "Apple M5 Pro",
     "os": "MACBOOK",
-    "price": 4800.0
+    "price": 4799.99
   },
   {
     "sku": "19791087",
@@ -15,7 +15,7 @@
     "chip": "APPLE",
     "detail": "Apple M5 Pro",
     "os": "MACBOOK",
-    "price": 4800.0
+    "price": 4799.99
   },
   {
     "sku": "19791133",
@@ -24,7 +24,7 @@
     "chip": "APPLE",
     "detail": "Apple M5 Pro",
     "os": "MACBOOK",
-    "price": 4190.0
+    "price": 4189.99
   },
   {
     "sku": "20249182",
@@ -33,7 +33,7 @@
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 3400.0
+    "price": 3399.99
   },
   {
     "sku": "20249180",
@@ -51,7 +51,7 @@
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 2775.0
+    "price": 2774.99
   },
   {
     "sku": "18619910",
@@ -60,7 +60,7 @@
     "chip": "APPLE",
     "detail": "Apple M4 Pro",
     "os": "MACBOOK",
-    "price": 2300.0
+    "price": 2299.99
   },
   {
     "sku": "19519910",
@@ -69,7 +69,7 @@
     "chip": "APPLE",
     "detail": "Apple M4 Pro",
     "os": "MACBOOK",
-    "price": 2300.0
+    "price": 2299.99
   },
   {
     "sku": "19790704",
@@ -78,7 +78,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1840.0
+    "price": 1839.99
   },
   {
     "sku": "19790702",
@@ -87,7 +87,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1920.0
+    "price": 1839.99
   },
   {
     "sku": "19790700",
@@ -96,7 +96,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1925.0
+    "price": 1839.99
   },
   {
     "sku": "19790684",
@@ -105,7 +105,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2840.0
+    "price": 2839.99
   },
   {
     "sku": "19790676",
@@ -114,7 +114,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2290.0
+    "price": 2289.99
   },
   {
     "sku": "19791101",
@@ -123,7 +123,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1590.0
+    "price": 1589.99
   },
   {
     "sku": "19791103",
@@ -132,7 +132,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1620.0
+    "price": 1589.99
   },
   {
     "sku": "19791105",
@@ -141,7 +141,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1690.0
+    "price": 1589.99
   },
   {
     "sku": "19791107",
@@ -150,7 +150,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2140.0
+    "price": 2139.99
   },
   {
     "sku": "19791109",
@@ -159,7 +159,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2140.0
+    "price": 2139.99
   },
   {
     "sku": "19791111",
@@ -168,7 +168,7 @@
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2115.0
+    "price": 2114.99
   },
   {
     "sku": "19791890",
@@ -177,7 +177,7 @@
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 890.0
+    "price": 889.99
   },
   {
     "sku": "19791894",
@@ -186,7 +186,7 @@
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 1058.0
+    "price": 1089.99
   },
   {
     "sku": "19791891",
@@ -195,7 +195,7 @@
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 1072.0
+    "price": 1089.99
   },
   {
     "sku": "19791899",
@@ -204,7 +204,7 @@
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 890.0
+    "price": 889.99
   },
   {
     "sku": "19791902",
@@ -213,7 +213,7 @@
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 1090.0
+    "price": 1089.99
   },
   {
     "sku": "19791903",
@@ -222,7 +222,7 @@
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 890.0
+    "price": 889.99
   },
   {
     "sku": "19843005",
@@ -231,7 +231,7 @@
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 680.0
+    "price": 679.99
   },
   {
     "sku": "19860978",
@@ -240,7 +240,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 9 290HX Plus",
     "os": "WINDOWS",
-    "price": 3400.0
+    "price": 3399.99
   },
   {
     "sku": "20074106",
@@ -249,7 +249,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 255HX",
     "os": "WINDOWS",
-    "price": 2000.0
+    "price": 1999.99
   },
   {
     "sku": "19784200",
@@ -258,7 +258,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 251HX",
     "os": "WINDOWS",
-    "price": 3000.0
+    "price": 2999.99
   },
   {
     "sku": "19784267",
@@ -267,7 +267,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 355",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1899.99
   },
   {
     "sku": "19775244",
@@ -276,7 +276,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 355",
     "os": "WINDOWS",
-    "price": 1500.0
+    "price": 1499.99
   },
   {
     "sku": "19435569",
@@ -285,7 +285,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 258V",
     "os": "WINDOWS",
-    "price": 1425.0
+    "price": 1424.99
   },
   {
     "sku": "19784203",
@@ -294,7 +294,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 256V",
     "os": "WINDOWS",
-    "price": 1800.0
+    "price": 1799.99
   },
   {
     "sku": "19182406",
@@ -303,7 +303,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 256V",
     "os": "WINDOWS",
-    "price": 900.0
+    "price": 899.99
   },
   {
     "sku": "19633877",
@@ -312,7 +312,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 255U",
     "os": "WINDOWS",
-    "price": 840.0
+    "price": 839.99
   },
   {
     "sku": "19817313",
@@ -321,7 +321,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 5 225U",
     "os": "WINDOWS",
-    "price": 1715.0
+    "price": 1714.99
   },
   {
     "sku": "19617313",
@@ -330,7 +330,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 5 225U",
     "os": "WINDOWS",
-    "price": 1715.0
+    "price": 1714.99
   },
   {
     "sku": "20185824",
@@ -339,7 +339,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 315",
     "os": "WINDOWS",
-    "price": 950.0
+    "price": 949.99
   },
   {
     "sku": "20099716",
@@ -348,7 +348,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 7 350",
     "os": "WINDOWS",
-    "price": 1000.0
+    "price": 999.99
   },
   {
     "sku": "19940874",
@@ -357,7 +357,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 7 350",
     "os": "WINDOWS",
-    "price": 750.0
+    "price": 749.99
   },
   {
     "sku": "19440874",
@@ -366,7 +366,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 7 350",
     "os": "WINDOWS",
-    "price": 750.0
+    "price": 749.99
   },
   {
     "sku": "19948371",
@@ -375,7 +375,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 1100.0
+    "price": 1099.99
   },
   {
     "sku": "19948372",
@@ -384,7 +384,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 800.0
+    "price": 799.99
   },
   {
     "sku": "10948372",
@@ -393,7 +393,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 800.0
+    "price": 799.99
   },
   {
     "sku": "20099715",
@@ -402,7 +402,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 585.0
+    "price": 549.99
   },
   {
     "sku": "20090715",
@@ -411,7 +411,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 585.0
+    "price": 549.99
   },
   {
     "sku": "20122565",
@@ -420,7 +420,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 700.0
+    "price": 699.99
   },
   {
     "sku": "20142408",
@@ -429,7 +429,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 210H",
     "os": "WINDOWS",
-    "price": 850.0
+    "price": 849.99
   },
   {
     "sku": "20001669",
@@ -438,7 +438,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 205H",
     "os": "WINDOWS",
-    "price": 1000.0
+    "price": 999.99
   },
   {
     "sku": "19922395",
@@ -447,7 +447,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 5 120U",
     "os": "WINDOWS",
-    "price": 800.0
+    "price": 799.99
   },
   {
     "sku": "19940872",
@@ -456,7 +456,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 3 304",
     "os": "WINDOWS",
-    "price": 450.0
+    "price": 449.99
   },
   {
     "sku": "19040872",
@@ -465,7 +465,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 3 304",
     "os": "WINDOWS",
-    "price": 450.0
+    "price": 449.99
   },
   {
     "sku": "19970073",
@@ -474,7 +474,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 3 100U",
     "os": "WINDOWS",
-    "price": 500.0
+    "price": 499.99
   },
   {
     "sku": "19970034",
@@ -483,7 +483,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 3 100U",
     "os": "WINDOWS",
-    "price": 500.0
+    "price": 499.99
   },
   {
     "sku": "19895076",
@@ -492,7 +492,7 @@
     "chip": "INTEL",
     "detail": "Intel Core i7 14650HX",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1999.99
   },
   {
     "sku": "19895078",
@@ -501,7 +501,7 @@
     "chip": "INTEL",
     "detail": "Intel Core i7 14650HX",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1999.99
   },
   {
     "sku": "19411148",
@@ -510,7 +510,7 @@
     "chip": "INTEL",
     "detail": "Intel Core i7-14650HX",
     "os": "WINDOWS",
-    "price": 1300.0
+    "price": 1299.99
   },
   {
     "sku": "19274599",
@@ -519,7 +519,7 @@
     "chip": "INTEL",
     "detail": "Intel Core i7-13620H",
     "os": "WINDOWS",
-    "price": 1250.0
+    "price": 1249.99
   },
   {
     "sku": "20129788",
@@ -528,7 +528,7 @@
     "chip": "INTEL",
     "detail": "Intel Core i7-13620H",
     "os": "WINDOWS",
-    "price": 1700.0
+    "price": 1699.99
   },
   {
     "sku": "19187157",
@@ -537,7 +537,7 @@
     "chip": "INTEL",
     "detail": "Intel Core i5-1334U",
     "os": "WINDOWS",
-    "price": 551.0
+    "price": 549.99
   },
   {
     "sku": "19889758",
@@ -546,7 +546,7 @@
     "chip": "INTEL",
     "detail": "Intel Processor N150",
     "os": "WINDOWS",
-    "price": 500.0
+    "price": 499.99
   },
   {
     "sku": "19376548",
@@ -555,7 +555,7 @@
     "chip": "INTEL",
     "detail": "Intel Processor N100",
     "os": "WINDOWS",
-    "price": 250.0
+    "price": 249.99
   },
   {
     "sku": "19861010",
@@ -564,7 +564,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen AI 9 465",
     "os": "WINDOWS",
-    "price": 2800.0
+    "price": 2799.99
   },
   {
     "sku": "19861011",
@@ -573,7 +573,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 9 8940HX",
     "os": "WINDOWS",
-    "price": 2175.0
+    "price": 2174.99
   },
   {
     "sku": "20074105",
@@ -582,7 +582,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 9 8940HX",
     "os": "WINDOWS",
-    "price": 2380.0
+    "price": 2379.99
   },
   {
     "sku": "19438479",
@@ -591,7 +591,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen AI Z2 Extreme",
     "os": "WINDOWS",
-    "price": 1500.0
+    "price": 1499.99
   },
   {
     "sku": "19438480",
@@ -600,7 +600,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen Z2 A",
     "os": "WINDOWS",
-    "price": 700.0
+    "price": 699.99
   },
   {
     "sku": "19182240",
@@ -609,7 +609,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen Z1 Extreme",
     "os": "WINDOWS",
-    "price": 856.0
+    "price": 799.97
   },
   {
     "sku": "19767707",
@@ -618,7 +618,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen AI 5 430",
     "os": "WINDOWS",
-    "price": 1500.0
+    "price": 1499.99
   },
   {
     "sku": "19922209",
@@ -627,7 +627,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 7 260",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1899.99
   },
   {
     "sku": "19812639",
@@ -636,7 +636,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 7 260",
     "os": "WINDOWS",
-    "price": 1630.0
+    "price": 1629.99
   },
   {
     "sku": "20165024",
@@ -645,7 +645,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 7 170",
     "os": "WINDOWS",
-    "price": 850.0
+    "price": 849.99
   },
   {
     "sku": "20172999",
@@ -654,7 +654,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 7 7735HS",
     "os": "WINDOWS",
-    "price": 1200.0
+    "price": 1199.99
   },
   {
     "sku": "19821568",
@@ -663,7 +663,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 7 7730U",
     "os": "WINDOWS",
-    "price": 884.0
+    "price": 887.99
   },
   {
     "sku": "19779215",
@@ -672,7 +672,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 7 7730U",
     "os": "WINDOWS",
-    "price": 640.0
+    "price": 639.99
   },
   {
     "sku": "19187159",
@@ -681,7 +681,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 7 7730U",
     "os": "WINDOWS",
-    "price": 675.0
+    "price": 674.99
   },
   {
     "sku": "19958259",
@@ -690,7 +690,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 5 220",
     "os": "WINDOWS",
-    "price": 1350.0
+    "price": 1349.99
   },
   {
     "sku": "19274603",
@@ -699,7 +699,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 5 7535HS",
     "os": "WINDOWS",
-    "price": 850.0
+    "price": 849.99
   },
   {
     "sku": "19945648",
@@ -708,7 +708,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 5 7520U",
     "os": "WINDOWS",
-    "price": 1400.0
+    "price": 1399.99
   },
   {
     "sku": "19889767",
@@ -717,7 +717,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 5 7520U",
     "os": "WINDOWS",
-    "price": 720.0
+    "price": 719.99
   },
   {
     "sku": "20113172",
@@ -726,7 +726,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 5 3501U",
     "os": "WINDOWS",
-    "price": 500.0
+    "price": 499.99
   },
   {
     "sku": "20113174",
@@ -735,7 +735,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 5 3501U",
     "os": "WINDOWS",
-    "price": 700.0
+    "price": 699.99
   },
   {
     "sku": "20142407",
@@ -744,7 +744,7 @@
     "chip": "AMD",
     "detail": "AMD Ryzen 3 7320U",
     "os": "WINDOWS",
-    "price": 550.0
+    "price": 549.99
   },
   {
     "sku": "19784198",
@@ -753,7 +753,7 @@
     "chip": "AMD",
     "detail": "AMD Athlon Silver 10",
     "os": "WINDOWS",
-    "price": 350.0
+    "price": 349.99
   },
   {
     "sku": "19852132",
@@ -762,7 +762,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X2 Plus",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1899.99
   },
   {
     "sku": "19265461",
@@ -771,7 +771,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X Plus",
     "os": "WINDOWS",
-    "price": 1650.0
+    "price": 1649.99
   },
   {
     "sku": "19285461",
@@ -780,7 +780,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X Plus",
     "os": "WINDOWS",
-    "price": 1650.0
+    "price": 1649.99
   },
   {
     "sku": "19870605",
@@ -789,7 +789,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 1770.0
+    "price": 1769.99
   },
   {
     "sku": "19994916",
@@ -798,7 +798,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 1000.0
+    "price": 999.99
   },
   {
     "sku": "19994940",
@@ -807,7 +807,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 483.0
+    "price": 499.99
   },
   {
     "sku": "19949490",
@@ -816,7 +816,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 483.0
+    "price": 499.99
   },
   {
     "sku": "20122637",
@@ -825,7 +825,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 380.0
+    "price": 379.99
   },
   {
     "sku": "20122837",
@@ -834,7 +834,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 380.0
+    "price": 379.99
   },
   {
     "sku": "20180684",
@@ -843,7 +843,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon C1-10-100",
     "os": "WINDOWS",
-    "price": 350.0
+    "price": 349.99
   },
   {
     "sku": "20180683",
@@ -852,7 +852,7 @@
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon C1-10-100",
     "os": "WINDOWS",
-    "price": 400.0
+    "price": 399.99
   },
   {
     "sku": "19817309",
@@ -861,7 +861,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 3 N355",
     "os": "CHROMEBOOK",
-    "price": 650.0
+    "price": 649.99
   },
   {
     "sku": "19872460",
@@ -870,7 +870,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 3 N355",
     "os": "CHROMEBOOK",
-    "price": 450.0
+    "price": 449.99
   },
   {
     "sku": "19627460",
@@ -879,7 +879,7 @@
     "chip": "INTEL",
     "detail": "Intel Core 3 N355",
     "os": "CHROMEBOOK",
-    "price": 450.0
+    "price": 449.99
   },
   {
     "sku": "19922396",
@@ -888,7 +888,7 @@
     "chip": "INTEL",
     "detail": "Intel Processor N50",
     "os": "CHROMEBOOK",
-    "price": 370.0
+    "price": 369.99
   },
   {
     "sku": "19022398",
@@ -897,7 +897,7 @@
     "chip": "INTEL",
     "detail": "Intel Processor N50",
     "os": "CHROMEBOOK",
-    "price": 370.0
+    "price": 369.99
   },
   {
     "sku": "19601448",
@@ -906,7 +906,7 @@
     "chip": "INTEL",
     "detail": "Intel Processor N50",
     "os": "CHROMEBOOK",
-    "price": 330.0
+    "price": 329.99
   },
   {
     "sku": "19601446",
@@ -915,7 +915,7 @@
     "chip": "INTEL",
     "detail": "Intel Processor N50",
     "os": "CHROMEBOOK",
-    "price": 330.0
+    "price": 329.99
   },
   {
     "sku": "19784201",
@@ -924,7 +924,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 838",
     "os": "CHROMEBOOK",
-    "price": 475.0
+    "price": 474.99
   },
   {
     "sku": "19883071",
@@ -933,7 +933,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 280.0
+    "price": 279.99
   },
   {
     "sku": "19775246",
@@ -942,7 +942,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 230.0
+    "price": 229.99
   },
   {
     "sku": "19775245",
@@ -951,7 +951,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 400.0
+    "price": 399.99
   },
   {
     "sku": "19802023",
@@ -960,7 +960,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 250.0
+    "price": 249.99
   },
   {
     "sku": "19922392",
@@ -969,7 +969,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 350.0
+    "price": 349.99
   },
   {
     "sku": "20106071",
@@ -978,7 +978,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 270.0
+    "price": 269.99
   },
   {
     "sku": "19601449",
@@ -987,7 +987,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 520",
     "os": "CHROMEBOOK",
-    "price": 400.0
+    "price": 399.99
   },
   {
     "sku": "19921482",
@@ -996,7 +996,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 520",
     "os": "CHROMEBOOK",
-    "price": 400.0
+    "price": 399.99
   },
   {
     "sku": "19922394",
@@ -1005,7 +1005,7 @@
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 520",
     "os": "CHROMEBOOK",
-    "price": 350.0
+    "price": 349.99
   },
   {
     "sku": "19911381",
@@ -1014,7 +1014,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 265KF",
     "os": "WINDOWS",
-    "price": 3800.0
+    "price": 3799.99
   },
   {
     "sku": "19823933",
@@ -1023,7 +1023,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 265F",
     "os": "WINDOWS",
-    "price": 3500.0
+    "price": 3499.99
   },
   {
     "sku": "19643079",
@@ -1032,7 +1032,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 265",
     "os": "WINDOWS",
-    "price": 1200.0
+    "price": 1199.99
   },
   {
     "sku": "19823932",
@@ -1041,7 +1041,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 5 225",
     "os": "WINDOWS",
-    "price": 1200.0
+    "price": 1199.99
   },
   {
     "sku": "19807113",
@@ -1050,7 +1050,7 @@
     "chip": "INTEL",
     "detail": "Intel Core Ultra 5 225F",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1899.99
   },
   {
     "sku": "19392283",
@@ -1059,7 +1059,7 @@
     "chip": "INTEL",
     "detail": "Intel Core i7-14700F",
     "os": "WINDOWS",
-    "price": 2000.0
+    "price": 1999.99
   },
   {
     "sku": "20250227",
@@ -1068,7 +1068,7 @@
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 1700.0
+    "price": 1699.99
   },
   {
     "sku": "18617974",
@@ -1077,7 +1077,7 @@
     "chip": "APPLE",
     "detail": "Apple M4",
     "os": "MACBOOK",
-    "price": 1400.0
+    "price": 1399.99
   },
   {
     "sku": "18617984",
@@ -1086,7 +1086,7 @@
     "chip": "APPLE",
     "detail": "Apple M4",
     "os": "MACBOOK",
-    "price": 1000.0
+    "price": 999.99
   },
   {
     "sku": "20116205",
@@ -1095,7 +1095,7 @@
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 1550.0
+    "price": 1549.99
   },
   {
     "sku": "20116204",
@@ -1104,6 +1104,6 @@
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 1250.0
+    "price": 1249.99
   }
 ]

@@ -1,13 +1,23 @@
 (() => {
-  const DEFAULT_KEY = ""; // User sets or shares key in API Key settings (stored locally in iPhone Safari localStorage)
+  const DEFAULT_KEY = "";
   const REMOTE_SKUS_URL = "https://raw.githubusercontent.com/kousha96/womenji/main/skus.json";
   const MODELS = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
   const SKUS = Object.assign({}, window.VERIFIED_SKUS || {}, JSON.parse(localStorage.getItem("wmj_remote_skus") || "{}"));
 
+  const ACCENT_HEX = {
+    INTEL: "var(--intel-ac)",
+    AMD: "var(--amd-ac)",
+    SNAPDRAGON: "var(--snap-ac)",
+    APPLE: "var(--apple-ac)",
+    MEDIATEK: "var(--mtk-ac)",
+    UNKNOWN: "var(--unk-ac)"
+  };
+
   const state = {
     items: JSON.parse(localStorage.getItem("wmj_items") || "[]"),
     chipFilter: null,
-    osFilter: null,
+    typeFilter: null,
+    quickTag: null,
     search: "",
     workspace: localStorage.getItem("wmj_ws") || "INTEL",
     apiKey: localStorage.getItem("wmj_key") || DEFAULT_KEY,
@@ -15,11 +25,40 @@
   };
 
   if (state.dark) document.documentElement.classList.add("dark");
-  document.getElementById("workspaceSel").value = state.workspace;
+  const wsEl = document.getElementById("workspaceSel");
+  if (wsEl) wsEl.value = state.workspace;
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
+
+  const $ = (id) => document.getElementById(id);
+  const hasCents = (v) => Math.abs(v - Math.round(v)) >= 0.005;
+  const fmtPrice = (v) => {
+    if (v == null || !isFinite(v)) return "$0";
+    return hasCents(v)
+      ? `$${v.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+      : `$${Math.round(v).toLocaleString("en-CA")}`;
+  };
+  const fmtWhole = (v) => `$${Math.round(v || 0).toLocaleString("en-CA")}`;
+
+  const setStatus = (msg, pct = null) => {
+    $("statusBar").textContent = msg;
+    if (pct === null) {
+      $("progWrap").style.display = "none";
+    } else {
+      $("progWrap").style.display = "block";
+      $("progFill").style.width = `${Math.round(pct * 100)}%`;
+    }
+  };
+
+  // Enrich cached items with latest catalog retail prices & specs on load
+  state.items = state.items.map((it) => {
+    const b = SKUS[it.sku];
+    return (!it.nonDevice && b)
+      ? { ...it, name: b.name, chip: b.chip, detail: b.detail, os: b.os, catalogPrice: b.price || it.catalogPrice || 0 }
+      : it;
+  });
 
   async function syncRemoteSkus(silent = false) {
     try {
@@ -32,7 +71,7 @@
       for (const r of list) {
         if (!r || !r.sku || String(r.sku).length !== 8) continue;
         const prev = SKUS[r.sku];
-        if (!prev || prev.detail !== r.detail || prev.name !== r.name || prev.chip !== r.chip) {
+        if (!prev || prev.detail !== r.detail || prev.name !== r.name || prev.chip !== r.chip || Math.abs((prev.price || 0) - (r.price || 0)) >= 0.005) {
           SKUS[r.sku] = r;
           remoteMap[r.sku] = r;
           added++;
@@ -42,7 +81,9 @@
       if (added > 0) {
         state.items = state.items.map((it) => {
           const b = SKUS[it.sku];
-          return (!it.nonDevice && b) ? { ...it, name: b.name, chip: b.chip, detail: b.detail, os: b.os } : it;
+          return (!it.nonDevice && b)
+            ? { ...it, name: b.name, chip: b.chip, detail: b.detail, os: b.os, catalogPrice: b.price || it.catalogPrice || 0 }
+            : it;
         });
         saveAndRender();
       }
@@ -53,17 +94,6 @@
       if (!silent) setStatus("Could not reach GitHub skus.json — using cached SKUs.");
     }
   }
-
-  const $ = (id) => document.getElementById(id);
-  const setStatus = (msg, pct = null) => {
-    $("statusBar").textContent = msg;
-    if (pct === null) {
-      $("progWrap").style.display = "none";
-    } else {
-      $("progWrap").style.display = "block";
-      $("progFill").style.width = `${Math.round(pct * 100)}%`;
-    }
-  };
 
   function resolveSkuOrHeal(sku, rawDesc) {
     if (SKUS[sku]) return SKUS[sku];
@@ -77,11 +107,38 @@
     return null;
   }
 
-  function isGaming(text) {
-    return /(\bGAMING\b|\bRTX\b|GEFORCE|NITRO|ANV15|NL16|\bROG\b|ZEPHYRUS|STRIX|GA40\d|G61[45]|VECTOR|SWORD|STEALTH|CYBORG|KATANA|ALIENWARE|LDA1\d|OMEN|VICTUS|LEGION|\bLOQ\b|\bTUF\b|RC7[123]|ALLY)/i.test(text);
+  function isDesktopItem(it) {
+    if (it.nonDevice) return false;
+    if ((it.deptClass || "").startsWith("0007")) return true;
+    return /(\bIMAC\b|\bIMACM\d\b|\bMAC\s*MINI\b|\bMAC\s*STUDIO\b|\bDESKTOP\b|\bOMNIDESK\b|\bTOWER\b|\bIDEACENTRE\b|\bPREDATOR\s*ORION\b|\bPO6-\d+|\bGXI\d+|\bLCGS\b|\bTT\s*VIEW\b|\b90YA\d+|\b91CF\d+|\bM03-\d+)/i.test(`${it.name} ${it.rawDesc || ""}`);
   }
-  function isEvo(text) {
-    return !isGaming(text) && /\b(EVO|CORE\s*ULTRA)\b/i.test(text);
+  function isOpenBoxItem(it) {
+    if (it.nonDevice) return false;
+    return /(\bOPEN[\s-]+BOX\b|\bOB\b)/i.test(`${it.name} ${it.rawDesc || ""}`);
+  }
+  function isCbPlusItem(it) {
+    if (it.nonDevice || (it.os !== "CHROMEBOOK" && it.os !== "GOOGLEBOOK")) return false;
+    return /(\bCHROMEBOOK\s+PLUS\b|\bGOOGLEBOOK\b|\bCORE\s*ULTRA\b|\bCORE\s*[357]\b|\bCORE\s*I[357]\b|\bN355\b|\bN305\b|\bKOMPANIO\s*(?:838|828|1200|1380|ULTRA)\b|\b14C-[A-Z]{2}\d+|\bCX1405CTA|\bCB51[456])/i.test(`${it.name} ${it.detail}`);
+  }
+  function isGaming(text) {
+    return /(\bGAMING\b|\bRTX\b|GEFORCE|NITRO|ANV15|NL16|\bROG\b|ZEPHYRUS|STRIX|GA40\d|G61[45]|VECTOR|SWORD|STEALTH|CYBORG|KATANA|ALIENWARE|LDA1\d|OMEN|VICTUS|LEGION|\bLOQ\b|\bTUF\b|PREDATOR|RC7[123]|ALLY)/i.test(text);
+  }
+  function isEvo(it) {
+    const text = `${it.name} ${it.detail}`;
+    return !isGaming(text) && !isDesktopItem(it) && /\b(EVO|CORE\s*ULTRA)\b/i.test(text);
+  }
+  function detectBrand(text) {
+    const u = (text || "").toUpperCase();
+    if (/ALIENWARE|\bLDA\d/.test(u)) return "Alienware";
+    if (/DELL|\bL?D[XC]1\d/.test(u)) return "Dell";
+    if (/ACER|\b(ANV15|NL16|AG1\d|SFA1\d|AL15|A315|CB3\d{2}|CW3\d{2}|R725T)/.test(u)) return "Acer";
+    if (/\bHP\b|OMNIBOOK|\b(OB3|14C-|14A-|1[4567]-(?:FD|FC|EP|EM|CN|BU|HU|HZ|CT|CL))/.test(u)) return "HP";
+    if (/ASUS|\b(GA40\d|G61[45]|FX\d{3}|RC7\d|UX\d{4}|X1[456]\d{2}|CX1\d{3}|CM1\d{3}|L1[45]\d{2}|ZEPHYRUS|STRIX|ZENBOOK|VIVOBOOK)/.test(u)) return "ASUS";
+    if (/MSI|VECTOR|STEALTH|KATANA|SWORD|\b(B14V|B2HW|A16HX)/.test(u)) return "MSI";
+    if (/LENOVO|YOGA|IDEAPAD|THINKPAD|LEGION|\bLOQ\b|\b8[23][A-Z0-9]{2}00/.test(u)) return "Lenovo";
+    if (/MACBOOK|APPLE|IMAC|MAC MINI|\b(MBP|MBA|MBN)\b/.test(u)) return "Apple";
+    if (/MICROSOFT|SURFACE|SRFC/.test(u)) return "Microsoft";
+    return "Other";
   }
   function intelTier(text) {
     const u = text.toUpperCase();
@@ -93,15 +150,23 @@
     if (u.includes("CELERON")) return "Celeron";
     return "Intel (Other)";
   }
+  function displayUnitPrice(item) {
+    const tillEach = item.qty > 0 && item.amt > 0 ? item.amt / item.qty : null;
+    const catPrice = item.catalogPrice && item.catalogPrice > 0 ? Number(item.catalogPrice) : null;
+    if (tillEach != null && catPrice != null && hasCents(catPrice) && Math.abs(catPrice - tillEach) <= 1.05) {
+      return catPrice;
+    }
+    return tillEach ?? catPrice;
+  }
 
   function classifyRawRow(r) {
     const sku = String(r.sku || "").replace(/\D/g, "");
     const desc = (r.description || r.rawDescription || "").trim();
+    const deptClass = String(r.deptClass || "").trim();
     const upper = desc.toUpperCase();
-    const isPlan = sku.startsWith("1772") || sku.startsWith("185984") || /(BBP|BBPPD|BBPR|EBP|PROTECTION|WARRANTY)/i.test(upper);
+    const isPlan = sku.startsWith("1772") || sku.startsWith("185984") || /(BBP|BBPPD|BBPR|EBP|PROTECTION|WARRANTY|DSKTP LS|MAC MP)/i.test(upper);
     const isFin = sku.startsWith("9998") || sku.startsWith("9999") || /FINANCING/i.test(upper);
 
-    // Repair shifted GM% -> returnQty
     let retQty = Number(r.returnQty || 0);
     const retAmt = Number(r.returnAmount || 0);
     let qty = Number(r.salesQty ?? r.qty ?? 1);
@@ -114,24 +179,30 @@
     const netQty = r.netQty != null && retQty === Number(r.returnQty || 0) ? Number(r.netQty) : qty + retQty;
     const netAmt = Number(r.netAmount ?? amt + retAmt);
 
-    if (isFin) return { sku, name: desc || `Financing ${sku}`, chip: "FINANCING", detail: "Financing Plan", os: "OTHER", qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: true };
-    if (isPlan) return { sku, name: desc || `Protection Plan ${sku}`, chip: "PROTECTION_PLAN", detail: "BBP / BBPPD", os: "OTHER", qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: true };
+    if (isFin) return { sku, rawDesc: desc, deptClass, name: desc || `Financing ${sku}`, chip: "FINANCING", detail: "Financing Plan", os: "OTHER", qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: true };
+    if (isPlan) return { sku, rawDesc: desc, deptClass, name: desc || `Protection Plan ${sku}`, chip: "PROTECTION_PLAN", detail: "BBP / BBPPD", os: "OTHER", qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: true };
 
     const baked = resolveSkuOrHeal(sku, desc);
     if (baked) {
       return {
-        sku: baked.sku, name: baked.name, chip: baked.chip, detail: baked.detail, os: baked.os,
+        sku: baked.sku, rawDesc: desc, deptClass, name: baked.name, model: baked.model || "",
+        chip: baked.chip, detail: baked.detail, os: baked.os, catalogPrice: baked.price || 0,
         qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: false
       };
     }
 
-    let chip = "UNKNOWN", detail = "Needs Spec Check", os = r.deptClass === "0015/0001" ? "CHROMEBOOK" : "WINDOWS";
-    if (/\b(MBP|MBA|MBN|MACBOOK)\b/i.test(upper)) { chip = "APPLE"; detail = upper.includes("MBN") ? "Apple A18 Pro" : "Apple Silicon (Check Best Buy CA)"; os = "MACBOOK"; }
+    let chip = "UNKNOWN", detail = "Needs Spec Check", os = deptClass === "0015/0001" ? "CHROMEBOOK" : "WINDOWS";
+    if (/\b(MBP|MBA|MBN|MACBOOK|IMAC|IMACM\d|MAC\s*MINI)\b/i.test(upper)) {
+      chip = "APPLE";
+      const mChip = upper.match(/\b(M[1-9](?:\s+(?:PRO|MAX|ULTRA))?|A18\s*PRO)\b/i);
+      detail = upper.includes("MBN") ? "Apple A18 Pro" : (mChip ? `Apple ${mChip[1]}` : "Apple Silicon (Check Best Buy CA)");
+      os = "MACBOOK";
+    }
     else if (/RYZEN|ATHLON/i.test(upper)) { chip = "AMD"; detail = "AMD Ryzen (Check Best Buy CA)"; }
     else if (/INTEL|CI[3579]|CORE/i.test(upper)) { chip = "INTEL"; detail = "Intel (Check Best Buy CA)"; }
     else if (/SNAPDRAGON|QUALCOMM/i.test(upper)) { chip = "SNAPDRAGON"; detail = "Snapdragon (Check Best Buy CA)"; }
     else if (/MEDIATEK|KOMPANIO/i.test(upper)) { chip = "MEDIATEK"; detail = "MediaTek (Check Best Buy CA)"; os = "CHROMEBOOK"; }
-    return { sku, name: desc || `Best Buy SKU ${sku}`, chip, detail, os, qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: false };
+    return { sku, rawDesc: desc, deptClass, name: desc || `Best Buy SKU ${sku}`, chip, detail, os, catalogPrice: 0, qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: false };
   }
 
   async function sliceAndScanPhoto(file, apiKey) {
@@ -151,7 +222,7 @@
       ? [encodeSlice(0, Math.round(h * 0.58)), encodeSlice(Math.round(h * 0.42), h - Math.round(h * 0.42))]
       : [encodeSlice(0, h)];
 
-    const prompt = `Extract EVERY visible product row from this Best Buy Canada report image as strict JSON. Ignore total lines. Transcribe "description" literally as printed; do NOT guess processor names. Return {"rows":[{"deptClass":"0015/0001","sku":"19922392","description":"Acer R725T-89NW","salesQty":1,"salesAmount":350,"salesGm":2,"returnQty":0,"returnAmount":0,"netQty":1,"netAmount":350}]}`;
+    const prompt = `Extract EVERY visible product row from this Best Buy Canada report image as strict JSON. Ignore total lines. Read deptClass carefully ("0007/..." for desktops, "0015/0001" for Chromebooks). Transcribe "description" literally as printed; do NOT guess processor names. Return {"rows":[{"deptClass":"0015/0001","sku":"19922392","description":"Acer R725T-89NW","salesQty":1,"salesAmount":350,"salesGm":2,"returnQty":0,"returnAmount":0,"netQty":1,"netAmount":350}]}`;
 
     const results = await Promise.all(slices.map(async (b64) => {
       for (const model of MODELS) {
@@ -178,6 +249,161 @@
     return results.flat();
   }
 
+  function renderIntelCard(devices) {
+    const intelDevs = devices.filter((d) => d.chip === "INTEL");
+    if (!intelDevs.length) return "";
+    const units = intelDevs.reduce((a, b) => a + Math.max(0, b.qty), 0);
+    const gross = intelDevs.reduce((a, b) => a + Math.max(0, b.amt), 0);
+    const net = intelDevs.reduce((a, b) => a + b.netAmt, 0);
+    const asp = units ? gross / units : 0;
+    const gaming = intelDevs.filter((d) => isGaming(`${d.name} ${d.detail}`)).reduce((a, b) => a + Math.max(0, b.qty), 0);
+    const evo = intelDevs.filter((d) => isEvo(d)).reduce((a, b) => a + Math.max(0, b.qty), 0);
+    const desktops = intelDevs.filter((d) => isDesktopItem(d)).reduce((a, b) => a + Math.max(0, b.qty), 0);
+    const tiers = {};
+    intelDevs.forEach((d) => { const t = intelTier(`${d.detail} ${d.name}`); tiers[t] = (tiers[t] || 0) + Math.max(0, d.qty); });
+    return `
+      <div class="card INTEL">
+        <div style="display:flex; justify-content:space-between; font-weight:800;">
+          <span>Intel Summary &amp; Tally</span><span>${units} sold</span>
+        </div>
+        <div class="tally-grid">
+          <div class="kpi"><div class="k">Gross Sales</div><div class="v">${fmtWhole(gross)}</div></div>
+          <div class="kpi"><div class="k">Net Revenue</div><div class="v">${fmtWhole(net)}</div></div>
+          <div class="kpi"><div class="k">ASP</div><div class="v">${fmtPrice(asp)}</div></div>
+          <div class="kpi" style="cursor:pointer;" data-qtag="GAMING" data-qchip="INTEL"><div class="k">Gaming</div><div class="v">${gaming}</div></div>
+          <div class="kpi" style="cursor:pointer;" data-qtag="EVO" data-qchip="INTEL"><div class="k">EVO</div><div class="v">${evo}</div></div>
+          <div class="kpi" style="cursor:pointer;" data-qtype="DESKTOP" data-qchip="INTEL"><div class="k">Desktops</div><div class="v">${desktops}</div></div>
+        </div>
+        <div>${Object.entries(tiers).sort((a, b) => b[1] - a[1]).map(([t, u]) => `<span class="brand-pill" style="cursor:pointer;" data-qtag="TIER:${t}" data-qchip="INTEL">${t}: ${u}</span>`).join("")}</div>
+      </div>
+    `;
+  }
+
+  function renderGoogleCard(devices, compact = false) {
+    const gDevs = devices.filter((d) => d.os === "CHROMEBOOK" || d.os === "GOOGLEBOOK");
+    if (!gDevs.length && compact) return "";
+    if (!gDevs.length) return `<div class="card MEDIATEK"><strong>Chromebook &amp; Googlebook</strong><div style="font-size:12px; margin-top:6px;">No Chromebook or Googlebook SKUs in this scan.</div></div>`;
+    const cbDevs = gDevs.filter((d) => d.os === "CHROMEBOOK");
+    const gbDevs = gDevs.filter((d) => d.os === "GOOGLEBOOK");
+    const sumQ = (arr) => arr.reduce((a, b) => a + Math.max(0, b.qty), 0);
+    const sumR = (arr) => arr.reduce((a, b) => a + (b.retQty || 0), 0);
+    const sumN = (arr) => arr.reduce((a, b) => a + (b.netQty || 0), 0);
+    const sumND = (arr) => arr.reduce((a, b) => a + (b.netAmt || 0), 0);
+    const totalSold = sumQ(gDevs);
+    const gross = gDevs.reduce((a, b) => a + Math.max(0, b.amt), 0);
+    const netD = sumND(gDevs);
+    const cbPlus = gDevs.filter((d) => isCbPlusItem(d)).reduce((a, b) => a + Math.max(0, b.qty), 0);
+
+    const byVendor = {};
+    const byCpu = {};
+    gDevs.forEach((d) => {
+      const u = Math.max(0, d.qty);
+      byVendor[d.chip] = (byVendor[d.chip] || 0) + u;
+      const cpu = d.detail || d.chip;
+      if (!byCpu[cpu]) byCpu[cpu] = { chip: d.chip, sold: 0, net: 0, netAmt: 0 };
+      byCpu[cpu].sold += u;
+      byCpu[cpu].net += d.netQty || 0;
+      byCpu[cpu].netAmt += d.netAmt || 0;
+    });
+    const vendorEntries = Object.entries(byVendor).sort((a, b) => b[1] - a[1]);
+    const cpuEntries = Object.entries(byCpu).sort((a, b) => b[1].sold - a[1].sold);
+    const maxCpu = Math.max(1, ...cpuEntries.map(([, v]) => v.sold));
+
+    return `
+      <div class="card MEDIATEK">
+        <div style="display:flex; justify-content:space-between; font-weight:800;">
+          <span>Chromebook &amp; Googlebook</span><span>${totalSold} sold (Net ${sumN(gDevs)})</span>
+        </div>
+        <div class="sub-row" data-qtype="CHROMEBOOK">
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+            <span>Chromebooks</span>
+            <span>Sale ${sumQ(cbDevs)} • Ret ${sumR(cbDevs)} • Net ${sumN(cbDevs)} (${fmtWhole(sumND(cbDevs))})</span>
+          </div>
+        </div>
+        ${(!compact || gbDevs.length) ? `
+          <div class="sub-row" data-qtype="GOOGLEBOOK">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+              <span>Googlebooks</span>
+              <span>Sale ${sumQ(gbDevs)} • Ret ${sumR(gbDevs)} • Net ${sumN(gbDevs)} (${fmtWhole(sumND(gbDevs))})</span>
+            </div>
+          </div>
+        ` : ""}
+        ${!compact ? `
+          <div class="tally-grid">
+            <div class="kpi"><div class="k">Gross</div><div class="v">${fmtWhole(gross)}</div></div>
+            <div class="kpi"><div class="k">Net Rev</div><div class="v">${fmtWhole(netD)}</div></div>
+            <div class="kpi"><div class="k">ASP</div><div class="v">${fmtPrice(totalSold ? gross / totalSold : 0)}</div></div>
+          </div>
+        ` : ""}
+        <div style="font-size:11px; font-weight:700; margin-top:8px;">By Chip Vendor ${cbPlus ? `• <span style="cursor:pointer; text-decoration:underline;" data-qtag="CB_PLUS">CB Plus: ${cbPlus}</span>` : ""}</div>
+        <div class="strip-bar" style="margin-top:4px;">
+          ${vendorEntries.filter(([, u]) => u > 0).map(([c, u]) => `<div style="flex:${u}; background:${ACCENT_HEX[c] || "var(--mtk-ac)"};"></div>`).join("")}
+        </div>
+        <div>
+          ${vendorEntries.map(([c, u]) => {
+            const pct = totalSold ? Math.round((u * 100) / totalSold) : 0;
+            return `<span class="brand-pill ${c}" style="cursor:pointer;" data-qchip="${c}" data-qtype="CHROMEBOOK">${c}: ${u} (${pct}%)</span>`;
+          }).join("")}
+        </div>
+        <div style="font-size:11px; font-weight:700; margin-top:8px;">By Exact Processor</div>
+        ${cpuEntries.map(([cpu, info]) => `
+          <div class="sub-row" data-qtag="CPU:${cpu}">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600; align-items:center; gap:6px;">
+              <span style="display:flex; align-items:center; gap:6px;"><span class="cpu-dot" style="background:${ACCENT_HEX[info.chip] || "var(--mtk-ac)"};"></span>${cpu}</span>
+              <span>${info.sold} sold • ${fmtWhole(info.netAmt)}</span>
+            </div>
+            <div class="mini-bar"><div style="width:${Math.round((info.sold * 100) / maxCpu)}%; background:${ACCENT_HEX[info.chip] || "var(--mtk-ac)"};"></div></div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderAppleCard(devices) {
+    const aDevs = devices.filter((d) => d.chip === "APPLE" || d.os === "MACBOOK");
+    if (!aDevs.length) return `<div class="card APPLE"><strong>Apple Lineup &amp; Silicon</strong><div style="font-size:12px; margin-top:6px;">No Apple SKUs in this scan.</div></div>`;
+    const totalSold = aDevs.reduce((a, b) => a + Math.max(0, b.qty), 0);
+    const gross = aDevs.reduce((a, b) => a + Math.max(0, b.amt), 0);
+    const netD = aDevs.reduce((a, b) => a + (b.netAmt || 0), 0);
+    const desktops = aDevs.filter((d) => isDesktopItem(d)).reduce((a, b) => a + Math.max(0, b.qty), 0);
+    const cats = {};
+    const chips = {};
+    aDevs.forEach((d) => {
+      const u = `${d.name} ${d.rawDesc || ""}`.toUpperCase();
+      const cat = u.includes("IMAC") ? "iMac" : u.includes("MAC MINI") ? "Mac mini" : (u.includes("MBP") || u.includes("MACBOOK PRO")) ? "MacBook Pro" : (u.includes("MBA") || u.includes("MACBOOK AIR")) ? "MacBook Air" : (u.includes("MBN") || u.includes("MACBOOK NEO")) ? "MacBook Neo" : "Apple Device";
+      if (!cats[cat]) cats[cat] = { sold: 0, ret: 0, net: 0, netAmt: 0 };
+      cats[cat].sold += Math.max(0, d.qty);
+      cats[cat].ret += d.retQty || 0;
+      cats[cat].net += d.netQty || 0;
+      cats[cat].netAmt += d.netAmt || 0;
+      const chip = d.detail || "Apple Silicon";
+      chips[chip] = (chips[chip] || 0) + Math.max(0, d.qty);
+    });
+    return `
+      <div class="card APPLE">
+        <div style="display:flex; justify-content:space-between; font-weight:800;">
+          <span>Apple Lineup &amp; Silicon</span><span>${totalSold} sold${desktops ? ` (${desktops} desktops)` : ""}</span>
+        </div>
+        <div class="tally-grid">
+          <div class="kpi"><div class="k">Gross</div><div class="v">${fmtWhole(gross)}</div></div>
+          <div class="kpi"><div class="k">Net Rev</div><div class="v">${fmtWhole(netD)}</div></div>
+          <div class="kpi"><div class="k">ASP</div><div class="v">${fmtPrice(totalSold ? gross / totalSold : 0)}</div></div>
+        </div>
+        ${Object.entries(cats).map(([cat, st]) => `
+          <div class="sub-row" data-qchip="APPLE">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+              <span>${cat}</span>
+              <span>Sale ${st.sold} • Ret ${st.ret} • Net ${st.net} (${fmtWhole(st.netAmt)})</span>
+            </div>
+          </div>
+        `).join("")}
+        <div style="margin-top:8px;">
+          ${Object.entries(chips).sort((a, b) => b[1] - a[1]).map(([c, u]) => `<span class="brand-pill" style="cursor:pointer;" data-qtag="CPU:${c}" data-qchip="APPLE">${c}: ${u}</span>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function saveAndRender() {
     localStorage.setItem("wmj_items", JSON.stringify(state.items));
     render();
@@ -185,17 +411,32 @@
 
   function render() {
     const devices = state.items.filter((i) => !i.nonDevice);
+    const totalUnits = devices.reduce((a, b) => a + Math.max(0, b.qty), 0);
     const counts = { INTEL: 0, AMD: 0, SNAPDRAGON: 0, APPLE: 0, MEDIATEK: 0 };
     devices.forEach((d) => { if (counts[d.chip] !== undefined) counts[d.chip] += Math.max(0, d.qty); });
 
+    if (totalUnits > 0) {
+      $("stripBar").style.display = "flex";
+      $("stripBar").innerHTML = Object.entries(counts)
+        .filter(([, u]) => u > 0)
+        .map(([k, u]) => `<div style="flex:${u}; background:${ACCENT_HEX[k]};"></div>`)
+        .join("");
+    } else {
+      $("stripBar").style.display = "none";
+    }
+
     $("strip").innerHTML = [
       ["INTEL", "Intel"], ["AMD", "AMD"], ["SNAPDRAGON", "Snap"], ["APPLE", "Apple"], ["MEDIATEK", "MTK"]
-    ].map(([k, lbl]) => `
-      <div class="pill-stat ${k}" data-chip="${k}" style="${state.chipFilter === k ? "outline:2px solid var(--fg);" : ""}">
-        <span class="lbl">${lbl}</span>
-        <span class="num">${counts[k]}</span>
-      </div>
-    `).join("");
+    ].map(([k, lbl]) => {
+      const pct = totalUnits ? Math.round((counts[k] * 100) / totalUnits) : 0;
+      return `
+        <div class="pill-stat ${k}" data-chip="${k}" style="${state.chipFilter === k ? "outline:2px solid var(--fg);" : ""}">
+          <span class="lbl">${lbl}</span>
+          <span class="num">${counts[k]}</span>
+          ${totalUnits ? `<span class="pct">${pct}%</span>` : ""}
+        </div>
+      `;
+    }).join("");
 
     document.querySelectorAll("[data-chip]").forEach((el) => {
       el.onclick = () => {
@@ -205,59 +446,104 @@
       };
     });
 
-    const intelDevs = devices.filter((d) => d.chip === "INTEL");
-    if (state.workspace === "INTEL" && intelDevs.length) {
-      const units = intelDevs.reduce((a, b) => a + Math.max(0, b.qty), 0);
-      const gross = intelDevs.reduce((a, b) => a + Math.max(0, b.amt), 0);
-      const net = intelDevs.reduce((a, b) => a + b.netAmt, 0);
-      const asp = units ? Math.round(gross / units) : 0;
-      const gaming = intelDevs.filter((d) => isGaming(`${d.name} ${d.detail}`)).reduce((a, b) => a + Math.max(0, b.qty), 0);
-      const evo = intelDevs.filter((d) => isEvo(`${d.name} ${d.detail}`)).reduce((a, b) => a + Math.max(0, b.qty), 0);
-      const tiers = {};
-      intelDevs.forEach((d) => { const t = intelTier(`${d.detail} ${d.name}`); tiers[t] = (tiers[t] || 0) + Math.max(0, d.qty); });
-      $("tallyCard").style.display = "block";
-      $("tallyCard").innerHTML = `
-        <div style="display:flex; justify-content:space-between; font-weight:800;"><span>Intel Summary &amp; Tally</span><span>${units} sold</span></div>
-        <div class="tally-grid">
-          <div class="kpi"><div class="k">Gross Sales</div><div class="v">$${gross.toLocaleString()}</div></div>
-          <div class="kpi"><div class="k">Net Revenue</div><div class="v">$${net.toLocaleString()}</div></div>
-          <div class="kpi"><div class="k">ASP</div><div class="v">$${asp.toLocaleString()}</div></div>
-          <div class="kpi"><div class="k">Gaming</div><div class="v">${gaming}</div></div>
-          <div class="kpi"><div class="k">EVO</div><div class="v">${evo}</div></div>
-          <div class="kpi"><div class="k">Verified</div><div class="v">${devices.filter((d) => d.verified).length}/${devices.length}</div></div>
-        </div>
-        <div>${Object.entries(tiers).sort((a, b) => b[1] - a[1]).map(([t, u]) => `<span class="brand-pill">${t}: ${u}</span>`).join("")}</div>
-      `;
-    } else {
-      $("tallyCard").style.display = "none";
+    let tallyHtml = "";
+    if (devices.length) {
+      if (state.workspace === "ALL") {
+        const plans = state.items.filter((i) => i.chip === "PROTECTION_PLAN").reduce((a, b) => a + Math.max(0, b.qty), 0);
+        const attach = totalUnits ? ((plans / totalUnits) * 100).toFixed(1) : "0.0";
+        const gross = devices.reduce((a, b) => a + Math.max(0, b.amt), 0);
+        const desktops = devices.filter((d) => isDesktopItem(d)).reduce((a, b) => a + Math.max(0, b.qty), 0);
+        tallyHtml += `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>Store Executive Overview</span><span>${totalUnits} devices</span>
+            </div>
+            <div class="tally-grid">
+              <div class="kpi"><div class="k">Store Gross</div><div class="v">${fmtWhole(gross)}</div></div>
+              <div class="kpi"><div class="k">Store ASP</div><div class="v">${fmtPrice(totalUnits ? gross / totalUnits : 0)}</div></div>
+              <div class="kpi"><div class="k">BBP Attach</div><div class="v">${attach}% (${plans})</div></div>
+            </div>
+            <div style="font-size:12px; color:var(--muted);">Laptops: ${totalUnits - desktops} • Desktops (0007): ${desktops}</div>
+          </div>
+        `;
+        tallyHtml += renderIntelCard(devices) + renderGoogleCard(devices, false) + renderAppleCard(devices);
+      } else if (state.workspace === "GOOGLE") {
+        tallyHtml = renderGoogleCard(devices, false);
+      } else if (state.workspace === "APPLE") {
+        tallyHtml = renderAppleCard(devices);
+      } else {
+        tallyHtml = renderIntelCard(devices) + renderGoogleCard(devices, true);
+      }
     }
+    $("tallyWrap").innerHTML = tallyHtml;
 
-    const osList = ["ALL", "CHROMEBOOK", "WINDOWS", "MACBOOK"];
-    $("filterBar").innerHTML = osList.map((o) => `
-      <button class="btn ${((o === "ALL" && !state.osFilter && !state.chipFilter) || state.osFilter === o) ? "btn-primary" : ""}" data-os="${o}" type="button">
-        ${o === "ALL" ? `All (${devices.reduce((a, b) => a + Math.max(0, b.qty), 0)})` : o[0] + o.slice(1).toLowerCase()}
-      </button>
-    `).join("");
-    document.querySelectorAll("[data-os]").forEach((b) => {
-      b.onclick = () => {
-        const o = b.getAttribute("data-os");
-        if (o === "ALL") { state.osFilter = null; state.chipFilter = null; }
-        else state.osFilter = state.osFilter === o ? null : o;
+    document.querySelectorAll("[data-qtag],[data-qchip],[data-qtype]").forEach((el) => {
+      el.onclick = () => {
+        const qt = el.getAttribute("data-qtag") || null;
+        const qc = el.getAttribute("data-qchip") || null;
+        const qy = el.getAttribute("data-qtype") || null;
+        if (state.quickTag === qt && state.chipFilter === qc && state.typeFilter === qy) {
+          state.quickTag = null; state.chipFilter = null; state.typeFilter = null;
+        } else {
+          state.quickTag = qt; state.chipFilter = qc; state.typeFilter = qy;
+        }
         render();
       };
     });
 
+    const typeList = [
+      ["ALL", `All (${totalUnits})`],
+      ["CHROMEBOOK", "Chromebook"],
+      ["GOOGLEBOOK", "Googlebook"],
+      ["WINDOWS", "Windows"],
+      ["MACBOOK", "MacBook"],
+      ["DESKTOP", `Desktop (${devices.filter((d) => isDesktopItem(d)).reduce((a, b) => a + Math.max(0, b.qty), 0)})`]
+    ];
+    $("filterBar").innerHTML = typeList.map(([o, lbl]) => `
+      <button class="btn ${((o === "ALL" && !state.typeFilter && !state.chipFilter && !state.quickTag) || state.typeFilter === o) ? "btn-primary" : ""}" data-type="${o}" type="button">
+        ${lbl}
+      </button>
+    `).join("") + (state.quickTag ? `<button class="btn btn-primary" id="clearQuickBtn" type="button">${state.quickTag.replace(/^(CPU|TIER):/, "")} ✕</button>` : "");
+
+    document.querySelectorAll("[data-type]").forEach((b) => {
+      b.onclick = () => {
+        const o = b.getAttribute("data-type");
+        if (o === "ALL") { state.typeFilter = null; state.chipFilter = null; state.quickTag = null; }
+        else state.typeFilter = state.typeFilter === o ? null : o;
+        render();
+      };
+    });
+    if ($("clearQuickBtn")) {
+      $("clearQuickBtn").onclick = () => { state.quickTag = null; state.chipFilter = null; state.typeFilter = null; render(); };
+    }
+
     const q = state.search.trim().toLowerCase();
-    const visible = (state.chipFilter || state.osFilter || q ? devices : state.items).filter((i) => {
+    const hasFilter = Boolean(state.chipFilter || state.typeFilter || state.quickTag || q);
+    const visible = (hasFilter ? devices : state.items).filter((i) => {
       if (state.chipFilter && i.chip !== state.chipFilter) return false;
-      if (state.osFilter && i.os !== state.osFilter) return false;
-      if (q && !`${i.sku} ${i.name} ${i.detail} ${i.chip} ${i.os}`.toLowerCase().includes(q)) return false;
+      if (state.typeFilter === "DESKTOP" && !isDesktopItem(i)) return false;
+      else if (state.typeFilter === "WINDOWS" && (i.os !== "WINDOWS" || isDesktopItem(i))) return false;
+      else if (state.typeFilter === "MACBOOK" && (i.os !== "MACBOOK" || isDesktopItem(i))) return false;
+      else if (state.typeFilter && !["DESKTOP", "WINDOWS", "MACBOOK"].includes(state.typeFilter) && i.os !== state.typeFilter) return false;
+      if (state.quickTag) {
+        if (state.quickTag === "GAMING" && !isGaming(`${i.name} ${i.detail}`)) return false;
+        else if (state.quickTag === "EVO" && !isEvo(i)) return false;
+        else if (state.quickTag === "CB_PLUS" && !isCbPlusItem(i)) return false;
+        else if (state.quickTag.startsWith("TIER:") && intelTier(`${i.detail} ${i.name}`) !== state.quickTag.slice(5)) return false;
+        else if (state.quickTag.startsWith("CPU:") && (i.detail || "") !== state.quickTag.slice(4)) return false;
+      }
+      if (q && !`${i.sku} ${i.name} ${i.detail} ${i.chip} ${i.os} ${isDesktopItem(i) ? "desktop" : "laptop"}`.toLowerCase().includes(q)) return false;
       return true;
     });
 
     $("resultsList").innerHTML = visible.map((item) => {
-      const ea = item.qty > 0 && item.amt > 0 ? `$${Math.round(item.amt / item.qty).toLocaleString()} ea` : "";
+      const unitP = !item.nonDevice ? displayUnitPrice(item) : (item.qty > 0 && item.amt > 0 ? item.amt / item.qty : null);
+      const ea = unitP && unitP > 0 ? `${fmtPrice(unitP)} ea` : "";
+      const tot = item.qty > 1 && item.amt > 0 ? `${fmtWhole(item.amt)} tot` : "";
       const cls = item.chip;
+      const desk = isDesktopItem(item);
+      const cbPlus = isCbPlusItem(item);
+      const ob = isOpenBoxItem(item);
       return `
         <div class="row-card ${item.verified ? `${cls} verified` : ""}">
           <div class="bar ${cls}"></div>
@@ -266,19 +552,23 @@
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <strong>${item.sku}</strong>
               <span class="badge ${cls}">${item.chip}</span>
+              ${desk ? `<span class="badge UNKNOWN">Desktop</span>` : ""}
+              ${cbPlus ? `<span class="badge MEDIATEK">CB Plus</span>` : ""}
+              ${ob ? `<span class="badge AMD">Open Box</span>` : ""}
               ${!item.nonDevice ? `<a class="bb-link" href="https://www.bestbuy.ca/en-ca/product/${item.sku}" target="_blank" rel="noopener">Best Buy CA ↗</a>` : ""}
             </div>
             <div class="row-title">${item.name}</div>
-            <div class="row-sub">${item.detail}</div>
+            <div class="row-sub"><span class="cpu-dot" style="background:${ACCENT_HEX[cls] || "var(--unk-ac)"};"></span>${item.detail}</div>
           </div>
           <div class="row-right">
             <div style="font-weight:800;">Qty ${item.qty}</div>
-            <div style="font-size:12px;">${ea}</div>
+            <div style="font-size:12px; font-weight:700;">${ea}</div>
+            ${tot ? `<div style="font-size:11px; color:var(--muted);">${tot}</div>` : ""}
             ${item.retQty < 0 ? `<div style="font-size:11px; color:#ef4444;">Ret ${item.retQty} • Net ${item.netQty}</div>` : ""}
           </div>
         </div>
       `;
-    }).join("") || `<div class="card" style="text-align:center; color:var(--muted);">No scan loaded yet — tap <strong>Scan Till Photo(s)</strong> above.</div>`;
+    }).join("") || `<div class="card" style="text-align:center; color:var(--muted);">No matching SKUs — tap <strong>Scan Till Photo(s)</strong> above or clear filters.</div>`;
 
     document.querySelectorAll("[data-chk]").forEach((c) => {
       c.onclick = () => {
@@ -309,7 +599,8 @@
       });
     }
     state.items = Array.from(bySku.values());
-    setStatus(`Scanned ${state.items.filter((i) => !i.nonDevice).length} laptops.`);
+    const devs = state.items.filter((i) => !i.nonDevice);
+    setStatus(`Scanned ${devs.length} devices.`);
     saveAndRender();
   };
 
@@ -319,12 +610,15 @@
     const lines = $("pasteArea").value.split(/\r?\n/);
     const bySku = new Map();
     for (const line of lines) {
+      if (/\b(LAPTOPS\s+TOTAL|COMPUTERS\s+TOTAL|STORE\s+TOTAL)\b/i.test(line)) continue;
+      const deptM = line.match(/\b(\d{4}\/\d{4})\b/);
       const m = line.match(/\b((?:19|20|17|18|16|99)\d{6})\b/);
       if (!m) continue;
       const sku = m[1];
       const rest = line.slice(line.indexOf(sku) + 8).trim();
-      const qtyM = rest.match(/\b(\d{1,2})\s+([\d,]+)\b/);
+      const qtyM = rest.match(/\b(\d{1,2})\s+([\d,]+(?:\.\d{2})?)\b/);
       const item = classifyRawRow({
+        deptClass: deptM ? deptM[1] : "",
         sku,
         description: qtyM ? rest.slice(0, qtyM.index).trim() : rest,
         salesQty: qtyM ? Number(qtyM[1]) : 1,
@@ -334,7 +628,7 @@
     }
     state.items = Array.from(bySku.values());
     $("pasteModal").classList.remove("open");
-    setStatus(`Parsed ${state.items.filter((i) => !i.nonDevice).length} laptops.`);
+    setStatus(`Parsed ${state.items.filter((i) => !i.nonDevice).length} devices.`);
     saveAndRender();
   };
 
@@ -362,8 +656,30 @@
     $("settingsModal").classList.remove("open");
     setStatus(state.apiKey ? "Gemini API key saved on this iPhone." : "API key cleared.");
   };
+  $("csvBtn").onclick = async () => {
+    const cell = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
+    const rows = ["SKU,Type,FormFactor,Brand,Chip,Processor,ProductName,SalesQty,UnitPrice,GrossSales,ReturnQty,NetQty,NetRevenue,Verified"];
+    for (const i of state.items) {
+      const up = displayUnitPrice(i);
+      rows.push([
+        cell(i.sku), cell(i.os), cell(i.nonDevice ? "Plan/Financing" : (isDesktopItem(i) ? "Desktop" : "Laptop")),
+        cell(i.nonDevice ? "" : detectBrand(i.name)), cell(i.chip), cell(i.detail), cell(i.name),
+        i.qty, up ? up.toFixed(2) : "", i.amt, i.retQty || 0, i.netQty || i.qty, i.netAmt || i.amt, Boolean(i.verified)
+      ].join(","));
+    }
+    const csv = rows.join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "WoMenJi-Report.csv";
+    a.click();
+    setStatus("Downloaded WoMenJi-Report.csv");
+  };
   $("exportBtn").onclick = async () => {
-    const lines = state.items.map((i) => `${i.verified ? "[✓]" : "[ ]"} ${i.sku} | ${i.chip} | ${i.detail} | Qty ${i.qty} | ${i.name}`);
+    const lines = state.items.map((i) => {
+      const up = !i.nonDevice ? displayUnitPrice(i) : null;
+      return `${i.verified ? "[✓]" : "[ ]"} ${i.sku} | ${i.chip} | ${i.detail} | Qty ${i.qty}${up ? ` | ${fmtPrice(up)} ea` : ""} | ${i.name}`;
+    });
     const txt = lines.join("\n");
     if (navigator.share) await navigator.share({ title: "Wo Men Ji Summary", text: txt }).catch(() => {});
     else { await navigator.clipboard.writeText(txt).catch(() => {}); setStatus("Copied summary to clipboard."); }

@@ -7,7 +7,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5 Pro",
     "os": "MACBOOK",
-    "price": 4800.0
+    "price": 4799.99
   },
   "19791087": {
     "sku": "19791087",
@@ -16,7 +16,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5 Pro",
     "os": "MACBOOK",
-    "price": 4800.0
+    "price": 4799.99
   },
   "19791133": {
     "sku": "19791133",
@@ -25,7 +25,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5 Pro",
     "os": "MACBOOK",
-    "price": 4190.0
+    "price": 4189.99
   },
   "20249182": {
     "sku": "20249182",
@@ -34,7 +34,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 3400.0
+    "price": 3399.99
   },
   "20249180": {
     "sku": "20249180",
@@ -52,7 +52,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 2775.0
+    "price": 2774.99
   },
   "18619910": {
     "sku": "18619910",
@@ -61,7 +61,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M4 Pro",
     "os": "MACBOOK",
-    "price": 2300.0
+    "price": 2299.99
   },
   "19519910": {
     "sku": "19519910",
@@ -70,7 +70,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M4 Pro",
     "os": "MACBOOK",
-    "price": 2300.0
+    "price": 2299.99
   },
   "19790704": {
     "sku": "19790704",
@@ -79,7 +79,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1840.0
+    "price": 1839.99
   },
   "19790702": {
     "sku": "19790702",
@@ -88,7 +88,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1920.0
+    "price": 1839.99
   },
   "19790700": {
     "sku": "19790700",
@@ -97,7 +97,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1925.0
+    "price": 1839.99
   },
   "19790684": {
     "sku": "19790684",
@@ -106,7 +106,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2840.0
+    "price": 2839.99
   },
   "19790676": {
     "sku": "19790676",
@@ -115,7 +115,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2290.0
+    "price": 2289.99
   },
   "19791101": {
     "sku": "19791101",
@@ -124,7 +124,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1590.0
+    "price": 1589.99
   },
   "19791103": {
     "sku": "19791103",
@@ -133,7 +133,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1620.0
+    "price": 1589.99
   },
   "19791105": {
     "sku": "19791105",
@@ -142,7 +142,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 1690.0
+    "price": 1589.99
   },
   "19791107": {
     "sku": "19791107",
@@ -151,7 +151,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2140.0
+    "price": 2139.99
   },
   "19791109": {
     "sku": "19791109",
@@ -160,7 +160,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2140.0
+    "price": 2139.99
   },
   "19791111": {
     "sku": "19791111",
@@ -169,7 +169,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M5",
     "os": "MACBOOK",
-    "price": 2115.0
+    "price": 2114.99
   },
   "19791890": {
     "sku": "19791890",
@@ -178,7 +178,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 890.0
+    "price": 889.99
   },
   "19791894": {
     "sku": "19791894",
@@ -187,7 +187,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 1058.0
+    "price": 1089.99
   },
   "19791891": {
     "sku": "19791891",
@@ -196,7 +196,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 1072.0
+    "price": 1089.99
   },
   "19791899": {
     "sku": "19791899",
@@ -205,7 +205,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 890.0
+    "price": 889.99
   },
   "19791902": {
     "sku": "19791902",
@@ -214,7 +214,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 1090.0
+    "price": 1089.99
   },
   "19791903": {
     "sku": "19791903",
@@ -223,7 +223,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 890.0
+    "price": 889.99
   },
   "19843005": {
     "sku": "19843005",
@@ -232,7 +232,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple A18 Pro",
     "os": "MACBOOK",
-    "price": 680.0
+    "price": 679.99
   },
   "19860978": {
     "sku": "19860978",
@@ -241,7 +241,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 9 290HX Plus",
     "os": "WINDOWS",
-    "price": 3400.0
+    "price": 3399.99
   },
   "20074106": {
     "sku": "20074106",
@@ -250,7 +250,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 255HX",
     "os": "WINDOWS",
-    "price": 2000.0
+    "price": 1999.99
   },
   "19784200": {
     "sku": "19784200",
@@ -259,7 +259,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 251HX",
     "os": "WINDOWS",
-    "price": 3000.0
+    "price": 2999.99
   },
   "19784267": {
     "sku": "19784267",
@@ -268,7 +268,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 355",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1899.99
   },
   "19775244": {
     "sku": "19775244",
@@ -277,7 +277,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 355",
     "os": "WINDOWS",
-    "price": 1500.0
+    "price": 1499.99
   },
   "19435569": {
     "sku": "19435569",
@@ -286,7 +286,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 258V",
     "os": "WINDOWS",
-    "price": 1425.0
+    "price": 1424.99
   },
   "19784203": {
     "sku": "19784203",
@@ -295,7 +295,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 256V",
     "os": "WINDOWS",
-    "price": 1800.0
+    "price": 1799.99
   },
   "19182406": {
     "sku": "19182406",
@@ -304,7 +304,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 256V",
     "os": "WINDOWS",
-    "price": 900.0
+    "price": 899.99
   },
   "19633877": {
     "sku": "19633877",
@@ -313,7 +313,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 255U",
     "os": "WINDOWS",
-    "price": 840.0
+    "price": 839.99
   },
   "19817313": {
     "sku": "19817313",
@@ -322,7 +322,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 5 225U",
     "os": "WINDOWS",
-    "price": 1715.0
+    "price": 1714.99
   },
   "19617313": {
     "sku": "19617313",
@@ -331,7 +331,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 5 225U",
     "os": "WINDOWS",
-    "price": 1715.0
+    "price": 1714.99
   },
   "20185824": {
     "sku": "20185824",
@@ -340,7 +340,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 315",
     "os": "WINDOWS",
-    "price": 950.0
+    "price": 949.99
   },
   "20099716": {
     "sku": "20099716",
@@ -349,7 +349,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 7 350",
     "os": "WINDOWS",
-    "price": 1000.0
+    "price": 999.99
   },
   "19940874": {
     "sku": "19940874",
@@ -358,7 +358,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 7 350",
     "os": "WINDOWS",
-    "price": 750.0
+    "price": 749.99
   },
   "19440874": {
     "sku": "19440874",
@@ -367,7 +367,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 7 350",
     "os": "WINDOWS",
-    "price": 750.0
+    "price": 749.99
   },
   "19948371": {
     "sku": "19948371",
@@ -376,7 +376,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 1100.0
+    "price": 1099.99
   },
   "19948372": {
     "sku": "19948372",
@@ -385,7 +385,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 800.0
+    "price": 799.99
   },
   "10948372": {
     "sku": "10948372",
@@ -394,7 +394,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 800.0
+    "price": 799.99
   },
   "20099715": {
     "sku": "20099715",
@@ -403,7 +403,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 585.0
+    "price": 549.99
   },
   "20090715": {
     "sku": "20090715",
@@ -412,7 +412,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 585.0
+    "price": 549.99
   },
   "20122565": {
     "sku": "20122565",
@@ -421,7 +421,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 320",
     "os": "WINDOWS",
-    "price": 700.0
+    "price": 699.99
   },
   "20142408": {
     "sku": "20142408",
@@ -430,7 +430,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 210H",
     "os": "WINDOWS",
-    "price": 850.0
+    "price": 849.99
   },
   "20001669": {
     "sku": "20001669",
@@ -439,7 +439,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 205H",
     "os": "WINDOWS",
-    "price": 1000.0
+    "price": 999.99
   },
   "19922395": {
     "sku": "19922395",
@@ -448,7 +448,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 5 120U",
     "os": "WINDOWS",
-    "price": 800.0
+    "price": 799.99
   },
   "19940872": {
     "sku": "19940872",
@@ -457,7 +457,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 3 304",
     "os": "WINDOWS",
-    "price": 450.0
+    "price": 449.99
   },
   "19040872": {
     "sku": "19040872",
@@ -466,7 +466,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 3 304",
     "os": "WINDOWS",
-    "price": 450.0
+    "price": 449.99
   },
   "19970073": {
     "sku": "19970073",
@@ -475,7 +475,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 3 100U",
     "os": "WINDOWS",
-    "price": 500.0
+    "price": 499.99
   },
   "19970034": {
     "sku": "19970034",
@@ -484,7 +484,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 3 100U",
     "os": "WINDOWS",
-    "price": 500.0
+    "price": 499.99
   },
   "19895076": {
     "sku": "19895076",
@@ -493,7 +493,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core i7 14650HX",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1999.99
   },
   "19895078": {
     "sku": "19895078",
@@ -502,7 +502,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core i7 14650HX",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1999.99
   },
   "19411148": {
     "sku": "19411148",
@@ -511,7 +511,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core i7-14650HX",
     "os": "WINDOWS",
-    "price": 1300.0
+    "price": 1299.99
   },
   "19274599": {
     "sku": "19274599",
@@ -520,7 +520,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core i7-13620H",
     "os": "WINDOWS",
-    "price": 1250.0
+    "price": 1249.99
   },
   "20129788": {
     "sku": "20129788",
@@ -529,7 +529,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core i7-13620H",
     "os": "WINDOWS",
-    "price": 1700.0
+    "price": 1699.99
   },
   "19187157": {
     "sku": "19187157",
@@ -538,7 +538,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core i5-1334U",
     "os": "WINDOWS",
-    "price": 551.0
+    "price": 549.99
   },
   "19889758": {
     "sku": "19889758",
@@ -547,7 +547,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Processor N150",
     "os": "WINDOWS",
-    "price": 500.0
+    "price": 499.99
   },
   "19376548": {
     "sku": "19376548",
@@ -556,7 +556,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Processor N100",
     "os": "WINDOWS",
-    "price": 250.0
+    "price": 249.99
   },
   "19861010": {
     "sku": "19861010",
@@ -565,7 +565,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen AI 9 465",
     "os": "WINDOWS",
-    "price": 2800.0
+    "price": 2799.99
   },
   "19861011": {
     "sku": "19861011",
@@ -574,7 +574,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 9 8940HX",
     "os": "WINDOWS",
-    "price": 2175.0
+    "price": 2174.99
   },
   "20074105": {
     "sku": "20074105",
@@ -583,7 +583,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 9 8940HX",
     "os": "WINDOWS",
-    "price": 2380.0
+    "price": 2379.99
   },
   "19438479": {
     "sku": "19438479",
@@ -592,7 +592,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen AI Z2 Extreme",
     "os": "WINDOWS",
-    "price": 1500.0
+    "price": 1499.99
   },
   "19438480": {
     "sku": "19438480",
@@ -601,7 +601,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen Z2 A",
     "os": "WINDOWS",
-    "price": 700.0
+    "price": 699.99
   },
   "19182240": {
     "sku": "19182240",
@@ -610,7 +610,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen Z1 Extreme",
     "os": "WINDOWS",
-    "price": 856.0
+    "price": 799.97
   },
   "19767707": {
     "sku": "19767707",
@@ -619,7 +619,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen AI 5 430",
     "os": "WINDOWS",
-    "price": 1500.0
+    "price": 1499.99
   },
   "19922209": {
     "sku": "19922209",
@@ -628,7 +628,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 7 260",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1899.99
   },
   "19812639": {
     "sku": "19812639",
@@ -637,7 +637,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 7 260",
     "os": "WINDOWS",
-    "price": 1630.0
+    "price": 1629.99
   },
   "20165024": {
     "sku": "20165024",
@@ -646,7 +646,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 7 170",
     "os": "WINDOWS",
-    "price": 850.0
+    "price": 849.99
   },
   "20172999": {
     "sku": "20172999",
@@ -655,7 +655,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 7 7735HS",
     "os": "WINDOWS",
-    "price": 1200.0
+    "price": 1199.99
   },
   "19821568": {
     "sku": "19821568",
@@ -664,7 +664,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 7 7730U",
     "os": "WINDOWS",
-    "price": 884.0
+    "price": 887.99
   },
   "19779215": {
     "sku": "19779215",
@@ -673,7 +673,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 7 7730U",
     "os": "WINDOWS",
-    "price": 640.0
+    "price": 639.99
   },
   "19187159": {
     "sku": "19187159",
@@ -682,7 +682,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 7 7730U",
     "os": "WINDOWS",
-    "price": 675.0
+    "price": 674.99
   },
   "19958259": {
     "sku": "19958259",
@@ -691,7 +691,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 5 220",
     "os": "WINDOWS",
-    "price": 1350.0
+    "price": 1349.99
   },
   "19274603": {
     "sku": "19274603",
@@ -700,7 +700,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 5 7535HS",
     "os": "WINDOWS",
-    "price": 850.0
+    "price": 849.99
   },
   "19945648": {
     "sku": "19945648",
@@ -709,7 +709,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 5 7520U",
     "os": "WINDOWS",
-    "price": 1400.0
+    "price": 1399.99
   },
   "19889767": {
     "sku": "19889767",
@@ -718,7 +718,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 5 7520U",
     "os": "WINDOWS",
-    "price": 720.0
+    "price": 719.99
   },
   "20113172": {
     "sku": "20113172",
@@ -727,7 +727,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 5 3501U",
     "os": "WINDOWS",
-    "price": 500.0
+    "price": 499.99
   },
   "20113174": {
     "sku": "20113174",
@@ -736,7 +736,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 5 3501U",
     "os": "WINDOWS",
-    "price": 700.0
+    "price": 699.99
   },
   "20142407": {
     "sku": "20142407",
@@ -745,7 +745,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Ryzen 3 7320U",
     "os": "WINDOWS",
-    "price": 550.0
+    "price": 549.99
   },
   "19784198": {
     "sku": "19784198",
@@ -754,7 +754,7 @@ window.VERIFIED_SKUS = {
     "chip": "AMD",
     "detail": "AMD Athlon Silver 10",
     "os": "WINDOWS",
-    "price": 350.0
+    "price": 349.99
   },
   "19852132": {
     "sku": "19852132",
@@ -763,7 +763,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X2 Plus",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1899.99
   },
   "19265461": {
     "sku": "19265461",
@@ -772,7 +772,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X Plus",
     "os": "WINDOWS",
-    "price": 1650.0
+    "price": 1649.99
   },
   "19285461": {
     "sku": "19285461",
@@ -781,7 +781,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X Plus",
     "os": "WINDOWS",
-    "price": 1650.0
+    "price": 1649.99
   },
   "19870605": {
     "sku": "19870605",
@@ -790,7 +790,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 1770.0
+    "price": 1769.99
   },
   "19994916": {
     "sku": "19994916",
@@ -799,7 +799,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 1000.0
+    "price": 999.99
   },
   "19994940": {
     "sku": "19994940",
@@ -808,7 +808,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 483.0
+    "price": 499.99
   },
   "19949490": {
     "sku": "19949490",
@@ -817,7 +817,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 483.0
+    "price": 499.99
   },
   "20122637": {
     "sku": "20122637",
@@ -826,7 +826,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 380.0
+    "price": 379.99
   },
   "20122837": {
     "sku": "20122837",
@@ -835,7 +835,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon X X1-26-100",
     "os": "WINDOWS",
-    "price": 380.0
+    "price": 379.99
   },
   "20180684": {
     "sku": "20180684",
@@ -844,7 +844,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon C1-10-100",
     "os": "WINDOWS",
-    "price": 350.0
+    "price": 349.99
   },
   "20180683": {
     "sku": "20180683",
@@ -853,7 +853,7 @@ window.VERIFIED_SKUS = {
     "chip": "SNAPDRAGON",
     "detail": "Snapdragon C1-10-100",
     "os": "WINDOWS",
-    "price": 400.0
+    "price": 399.99
   },
   "19817309": {
     "sku": "19817309",
@@ -862,7 +862,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 3 N355",
     "os": "CHROMEBOOK",
-    "price": 650.0
+    "price": 649.99
   },
   "19872460": {
     "sku": "19872460",
@@ -871,7 +871,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 3 N355",
     "os": "CHROMEBOOK",
-    "price": 450.0
+    "price": 449.99
   },
   "19627460": {
     "sku": "19627460",
@@ -880,7 +880,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core 3 N355",
     "os": "CHROMEBOOK",
-    "price": 450.0
+    "price": 449.99
   },
   "19922396": {
     "sku": "19922396",
@@ -889,7 +889,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Processor N50",
     "os": "CHROMEBOOK",
-    "price": 370.0
+    "price": 369.99
   },
   "19022398": {
     "sku": "19022398",
@@ -898,7 +898,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Processor N50",
     "os": "CHROMEBOOK",
-    "price": 370.0
+    "price": 369.99
   },
   "19601448": {
     "sku": "19601448",
@@ -907,7 +907,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Processor N50",
     "os": "CHROMEBOOK",
-    "price": 330.0
+    "price": 329.99
   },
   "19601446": {
     "sku": "19601446",
@@ -916,7 +916,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Processor N50",
     "os": "CHROMEBOOK",
-    "price": 330.0
+    "price": 329.99
   },
   "19784201": {
     "sku": "19784201",
@@ -925,7 +925,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 838",
     "os": "CHROMEBOOK",
-    "price": 475.0
+    "price": 474.99
   },
   "19883071": {
     "sku": "19883071",
@@ -934,7 +934,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 280.0
+    "price": 279.99
   },
   "19775246": {
     "sku": "19775246",
@@ -943,7 +943,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 230.0
+    "price": 229.99
   },
   "19775245": {
     "sku": "19775245",
@@ -952,7 +952,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 400.0
+    "price": 399.99
   },
   "19802023": {
     "sku": "19802023",
@@ -961,7 +961,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 250.0
+    "price": 249.99
   },
   "19922392": {
     "sku": "19922392",
@@ -970,7 +970,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 350.0
+    "price": 349.99
   },
   "20106071": {
     "sku": "20106071",
@@ -979,7 +979,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 540",
     "os": "CHROMEBOOK",
-    "price": 270.0
+    "price": 269.99
   },
   "19601449": {
     "sku": "19601449",
@@ -988,7 +988,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 520",
     "os": "CHROMEBOOK",
-    "price": 400.0
+    "price": 399.99
   },
   "19921482": {
     "sku": "19921482",
@@ -997,7 +997,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 520",
     "os": "CHROMEBOOK",
-    "price": 400.0
+    "price": 399.99
   },
   "19922394": {
     "sku": "19922394",
@@ -1006,7 +1006,7 @@ window.VERIFIED_SKUS = {
     "chip": "MEDIATEK",
     "detail": "MediaTek Kompanio 520",
     "os": "CHROMEBOOK",
-    "price": 350.0
+    "price": 349.99
   },
   "19911381": {
     "sku": "19911381",
@@ -1015,7 +1015,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 265KF",
     "os": "WINDOWS",
-    "price": 3800.0
+    "price": 3799.99
   },
   "19823933": {
     "sku": "19823933",
@@ -1024,7 +1024,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 265F",
     "os": "WINDOWS",
-    "price": 3500.0
+    "price": 3499.99
   },
   "19643079": {
     "sku": "19643079",
@@ -1033,7 +1033,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 7 265",
     "os": "WINDOWS",
-    "price": 1200.0
+    "price": 1199.99
   },
   "19823932": {
     "sku": "19823932",
@@ -1042,7 +1042,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 5 225",
     "os": "WINDOWS",
-    "price": 1200.0
+    "price": 1199.99
   },
   "19807113": {
     "sku": "19807113",
@@ -1051,7 +1051,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core Ultra 5 225F",
     "os": "WINDOWS",
-    "price": 1900.0
+    "price": 1899.99
   },
   "19392283": {
     "sku": "19392283",
@@ -1060,7 +1060,7 @@ window.VERIFIED_SKUS = {
     "chip": "INTEL",
     "detail": "Intel Core i7-14700F",
     "os": "WINDOWS",
-    "price": 2000.0
+    "price": 1999.99
   },
   "20250227": {
     "sku": "20250227",
@@ -1069,7 +1069,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 1700.0
+    "price": 1699.99
   },
   "18617974": {
     "sku": "18617974",
@@ -1078,7 +1078,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M4",
     "os": "MACBOOK",
-    "price": 1400.0
+    "price": 1399.99
   },
   "18617984": {
     "sku": "18617984",
@@ -1087,7 +1087,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M4",
     "os": "MACBOOK",
-    "price": 1000.0
+    "price": 999.99
   },
   "20116205": {
     "sku": "20116205",
@@ -1096,7 +1096,7 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 1550.0
+    "price": 1549.99
   },
   "20116204": {
     "sku": "20116204",
@@ -1105,6 +1105,6 @@ window.VERIFIED_SKUS = {
     "chip": "APPLE",
     "detail": "Apple M6",
     "os": "MACBOOK",
-    "price": 1250.0
+    "price": 1249.99
   }
 };

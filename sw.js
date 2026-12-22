@@ -1,4 +1,4 @@
-const CACHE = "womenji-v461";
+const CACHE = "womenji-v490";
 const ASSETS = ["./", "./index.html", "./app.js", "./skus.js", "./icon.svg", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

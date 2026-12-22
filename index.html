@@ -59,13 +59,15 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 14px; margin-bottom: 12px;
     }
+    .strip-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 2px; background: var(--card2); margin-bottom: 6px; }
     .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .pill-stat {
-      border-radius: 12px; padding: 8px 4px; text-align: center; cursor: pointer;
+      border-radius: 12px; padding: 7px 4px; text-align: center; cursor: pointer;
       border: 1.5px solid transparent; font-weight: 700;
     }
     .pill-stat .lbl { font-size: 11px; opacity: 0.85; display: block; }
-    .pill-stat .num { font-size: 18px; font-variant-numeric: tabular-nums; }
+    .pill-stat .num { font-size: 18px; font-variant-numeric: tabular-nums; display: block; line-height: 1.15; }
+    .pill-stat .pct { font-size: 10px; opacity: 0.72; font-variant-numeric: tabular-nums; }
     .INTEL { background: var(--intel-bg); color: var(--intel-fg); border-color: var(--intel-ac); }
     .AMD { background: var(--amd-bg); color: var(--amd-fg); border-color: var(--amd-ac); }
     .SNAPDRAGON { background: var(--snap-bg); color: var(--snap-fg); border-color: var(--snap-ac); }
@@ -87,7 +89,12 @@
     }
     .row-main { flex: 1; min-width: 0; }
     .row-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .row-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row-sub { font-size: 12px; font-weight: 600; color: var(--fg); opacity: 0.86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
+    .cpu-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .sub-row { background: rgba(255,255,255,0.52); border-radius: 9px; padding: 6px 10px; margin-top: 5px; cursor: pointer; }
+    html.dark .sub-row { background: rgba(0,0,0,0.30); }
+    .mini-bar { height: 3px; border-radius: 999px; background: rgba(128,128,128,0.2); overflow: hidden; margin-top: 4px; }
+    .mini-bar > div { height: 100%; border-radius: 999px; }
     .row-right { text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0; }
     .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
     .search {
@@ -120,11 +127,13 @@
       <option value="INTEL">Intel</option>
       <option value="GOOGLE">Google</option>
       <option value="APPLE">Apple</option>
+      <option value="ALL">All Summary</option>
     </select>
     <button id="themeBtn" class="btn" type="button">Theme</button>
     <button id="syncBtn" class="btn" type="button">Sync SKUs</button>
     <button id="settingsBtn" class="btn" type="button">API Key</button>
-    <button id="exportBtn" class="btn" type="button">Export</button>
+    <button id="csvBtn" class="btn" type="button">CSV</button>
+    <button id="exportBtn" class="btn" type="button">Share</button>
   </div>
 
   <div class="card">
@@ -136,12 +145,13 @@
       <button id="pasteBtn" class="btn" type="button">Paste Text</button>
       <button id="skuBtn" class="btn" type="button">+ SKU</button>
     </div>
-    <div id="statusBar" style="font-size:12px; color:var(--muted); margin-top:8px;">Ready — 110 verified Best Buy CA SKUs baked in.</div>
+    <div id="statusBar" style="font-size:12px; color:var(--muted); margin-top:8px;">Ready — 123 verified Best Buy CA SKUs with exact .99 retail pricing.</div>
     <div id="progWrap" class="progress" style="display:none;"><div id="progFill" style="width:0%"></div></div>
   </div>
 
+  <div id="stripBar" class="strip-bar" style="display:none;"></div>
   <div id="strip" class="strip"></div>
-  <div id="tallyCard" class="card INTEL" style="display:none;"></div>
+  <div id="tallyWrap"></div>
 
   <div class="filters" id="filterBar"></div>
   <input id="searchBox" class="search" type="search" placeholder="Filter SKU, model, or processor…" />
