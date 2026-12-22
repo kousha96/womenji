@@ -315,6 +315,15 @@ window.VERIFIED_SKUS = {
     "os": "WINDOWS",
     "price": 840.0
   },
+  "19817313": {
+    "sku": "19817313",
+    "name": "HP OmniBook 3 16\" (16-bu0028ca)",
+    "model": "16-bu0028ca",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 5 225U",
+    "os": "WINDOWS",
+    "price": 1715.0
+  },
   "19617313": {
     "sku": "19617313",
     "name": "HP OmniBook 3 16\" (16-bu0028ca)",
@@ -323,6 +332,15 @@ window.VERIFIED_SKUS = {
     "detail": "Intel Core Ultra 5 225U",
     "os": "WINDOWS",
     "price": 1715.0
+  },
+  "20185824": {
+    "sku": "20185824",
+    "name": "HP OmniBook 3 17.3\" Laptop",
+    "model": "HP OMNIBOOK 3 17.3",
+    "chip": "INTEL",
+    "detail": "Intel Core 5 315",
+    "os": "WINDOWS",
+    "price": 950.0
   },
   "20099716": {
     "sku": "20099716",
@@ -989,5 +1007,104 @@ window.VERIFIED_SKUS = {
     "detail": "MediaTek Kompanio 520",
     "os": "CHROMEBOOK",
     "price": 350.0
+  },
+  "19911381": {
+    "sku": "19911381",
+    "name": "Acer Predator Orion 6000 Gaming (PO6-605-EB12M)",
+    "model": "PO6-605-EB12M",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 7 265KF",
+    "os": "WINDOWS",
+    "price": 3800.0
+  },
+  "19823933": {
+    "sku": "19823933",
+    "name": "Lenovo Legion Tower 5i Gaming (90YA003GUS)",
+    "model": "90YA003GUS",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 7 265F",
+    "os": "WINDOWS",
+    "price": 3500.0
+  },
+  "19643079": {
+    "sku": "19643079",
+    "name": "HP OmniDesk Desktop (M03-0059)",
+    "model": "M03-0059",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 7 265",
+    "os": "WINDOWS",
+    "price": 1200.0
+  },
+  "19823932": {
+    "sku": "19823932",
+    "name": "Lenovo IdeaCentre Tower (91CF003NCF)",
+    "model": "91CF003NCF",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 5 225",
+    "os": "WINDOWS",
+    "price": 1200.0
+  },
+  "19807113": {
+    "sku": "19807113",
+    "name": "CyberPowerPC Gamer Xtreme (GXI3200BSTV11)",
+    "model": "GXI3200BSTV11",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 5 225F",
+    "os": "WINDOWS",
+    "price": 1900.0
+  },
+  "19392283": {
+    "sku": "19392283",
+    "name": "Thermaltake LCGS View Gaming (i1460S)",
+    "model": "TT View i1460S",
+    "chip": "INTEL",
+    "detail": "Intel Core i7-14700F",
+    "os": "WINDOWS",
+    "price": 2000.0
+  },
+  "20250227": {
+    "sku": "20250227",
+    "name": "Apple iMac 24\" Silver 10-Core (2026)",
+    "model": "IMAC 16 256 SI 10C E",
+    "chip": "APPLE",
+    "detail": "Apple M6",
+    "os": "MACBOOK",
+    "price": 1700.0
+  },
+  "18617974": {
+    "sku": "18617974",
+    "name": "Apple iMac 24\" Silver EN (M4)",
+    "model": "IMACM4 SL 16G 256 EN",
+    "chip": "APPLE",
+    "detail": "Apple M4",
+    "os": "MACBOOK",
+    "price": 1400.0
+  },
+  "18617984": {
+    "sku": "18617984",
+    "name": "Apple iMac 24\" Pink FR (M4)",
+    "model": "IMACM4 PK 16G 256 FR",
+    "chip": "APPLE",
+    "detail": "Apple M4",
+    "os": "MACBOOK",
+    "price": 1000.0
+  },
+  "20116205": {
+    "sku": "20116205",
+    "name": "Apple Mac mini 512GB (MHQL4VC/A)",
+    "model": "MHQL4VC/A",
+    "chip": "APPLE",
+    "detail": "Apple M6",
+    "os": "MACBOOK",
+    "price": 1550.0
+  },
+  "20116204": {
+    "sku": "20116204",
+    "name": "Apple Mac mini 256GB (MHQK4VC/A)",
+    "model": "MHQK4VC/A",
+    "chip": "APPLE",
+    "detail": "Apple M6",
+    "os": "MACBOOK",
+    "price": 1250.0
   }
 };
