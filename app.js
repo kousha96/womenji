@@ -198,10 +198,11 @@
       detail = upper.includes("MBN") ? "Apple A18 Pro" : (mChip ? `Apple ${mChip[1]}` : "Apple Silicon (Check Best Buy CA)");
       os = "MACBOOK";
     }
-    else if (/RYZEN|ATHLON/i.test(upper)) { chip = "AMD"; detail = "AMD Ryzen (Check Best Buy CA)"; }
-    else if (/INTEL|CI[3579]|CORE/i.test(upper)) { chip = "INTEL"; detail = "Intel (Check Best Buy CA)"; }
+    else if (/RYZEN|ATHLON|\bR[3579]\s+\d{4}/i.test(upper)) { chip = "AMD"; detail = "AMD Ryzen (Check Best Buy CA)"; }
+    else if (/INTEL|CI[3579]|CORE\s*ULTRA/i.test(upper)) { chip = "INTEL"; detail = "Intel (Check Best Buy CA)"; }
     else if (/SNAPDRAGON|QUALCOMM/i.test(upper)) { chip = "SNAPDRAGON"; detail = "Snapdragon (Check Best Buy CA)"; }
     else if (/MEDIATEK|KOMPANIO/i.test(upper)) { chip = "MEDIATEK"; detail = "MediaTek (Check Best Buy CA)"; os = "CHROMEBOOK"; }
+    else if (/RTX\s*SPARK/i.test(upper)) { chip = "OTHER"; detail = "NVIDIA RTX Spark N1X"; }
     return { sku, rawDesc: desc, deptClass, name: desc || `Best Buy SKU ${sku}`, chip, detail, os, catalogPrice: 0, qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: false };
   }
 
@@ -232,7 +233,12 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: "image/jpeg", data: b64 } }] }],
-              generationConfig: { temperature: 0, maxOutputTokens: 8192, responseMimeType: "application/json" }
+              generationConfig: {
+                temperature: 0,
+                maxOutputTokens: 8192,
+                responseMimeType: "application/json",
+                ...(model === "gemini-3-flash-preview" ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+              }
             })
           });
           if (!res.ok) continue;
@@ -476,6 +482,11 @@
       }
     }
     $("tallyWrap").innerHTML = tallyHtml;
+    if (state.workspace === "GOOGLE" && devices.length) {
+      $("tallyWrap").parentNode.insertBefore($("tallyWrap"), $("stripBar"));
+    } else {
+      $("strip").parentNode.insertBefore($("tallyWrap"), $("filterBar"));
+    }
 
     document.querySelectorAll("[data-qtag],[data-qchip],[data-qtype]").forEach((el) => {
       el.onclick = () => {

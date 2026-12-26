@@ -1,6 +1,6 @@
 {
-  "versionCode": 35,
-  "versionName": "4.9.0",
+  "versionCode": 36,
+  "versionName": "4.9.1",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Chromebook & Apple processor breakdowns, exact .99 pricing, 0007 Desktops support, CSV export & 2-week comparison"
+  "notes": "Fixes A16 MacBook bug, 1-digit cross-photo duplicate SKUs, adds 24 new verified SKUs, 2x faster scanning, collapsible cards, and Google top layout"
 }

@@ -234,6 +234,24 @@
     "price": 679.99
   },
   {
+    "sku": "19495788",
+    "name": "Apple MacBook Pro 14\" Space Black (MDE14LL/A)",
+    "model": "MDE14LL/A",
+    "chip": "APPLE",
+    "detail": "Apple M5",
+    "os": "MACBOOK",
+    "price": 2399.99
+  },
+  {
+    "sku": "19495785",
+    "name": "Apple MacBook Pro 14\" Silver FR (MDE54C/A)",
+    "model": "MDE54C/A",
+    "chip": "APPLE",
+    "detail": "Apple M5",
+    "os": "MACBOOK",
+    "price": 2399.99
+  },
+  {
     "sku": "19860978",
     "name": "ASUS ROG Strix G16 Gaming (G615LP-BB98-CB)",
     "model": "G615LP-BB98-CB",
@@ -252,6 +270,15 @@
     "price": 1999.99
   },
   {
+    "sku": "20074104",
+    "name": "MSI Vector 16 HX AI Gaming (Vector16HXAA2XWHG212)",
+    "model": "Vector16HXAA2XWHG212",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 7 255HX",
+    "os": "WINDOWS",
+    "price": 2399.99
+  },
+  {
     "sku": "19784200",
     "name": "Lenovo Legion 5i 15.3\" Gaming (83VK000BCF)",
     "model": "83VK000BCF",
@@ -259,6 +286,15 @@
     "detail": "Intel Core Ultra 7 251HX",
     "os": "WINDOWS",
     "price": 2999.99
+  },
+  {
+    "sku": "20183825",
+    "name": "Lenovo Legion 5i 15.3\" Open Box (83VK000BCF)",
+    "model": "83VK000BCF",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 7 251HX",
+    "os": "WINDOWS",
+    "price": 2519.99
   },
   {
     "sku": "19784267",
@@ -349,6 +385,42 @@
     "detail": "Intel Core 7 350",
     "os": "WINDOWS",
     "price": 999.99
+  },
+  {
+    "sku": "20113173",
+    "name": "ASUS Vivobook 16 16\" (X1605VA-CS92-CB)",
+    "model": "X1605VA-CS92-CB",
+    "chip": "INTEL",
+    "detail": "Intel Core 9 270H",
+    "os": "WINDOWS",
+    "price": 1199.99
+  },
+  {
+    "sku": "20099717",
+    "name": "ASUS Vivobook 15 15.6\" (X1504MA-BH51-CB)",
+    "model": "X1504MA-BH51-CB",
+    "chip": "INTEL",
+    "detail": "Intel Core 5 320",
+    "os": "WINDOWS",
+    "price": 849.99
+  },
+  {
+    "sku": "20182164",
+    "name": "HP OmniBook 5 14\" OLED (14-mh0018ca)",
+    "model": "14-mh0018ca",
+    "chip": "INTEL",
+    "detail": "Intel Core 5 320",
+    "os": "WINDOWS",
+    "price": 999.99
+  },
+  {
+    "sku": "20182163",
+    "name": "HP OmniBook 5 14\" OLED (14-mh0008ca)",
+    "model": "14-mh0008ca",
+    "chip": "INTEL",
+    "detail": "Intel Core 5 320",
+    "os": "WINDOWS",
+    "price": 549.99
   },
   {
     "sku": "19940874",
@@ -504,6 +576,24 @@
     "price": 1999.99
   },
   {
+    "sku": "19860977",
+    "name": "ASUS TUF Gaming F16 16\" (FX608JPR-BS73-CB)",
+    "model": "FX608JPR-BS73-CB",
+    "chip": "INTEL",
+    "detail": "Intel Core i7-14650HX",
+    "os": "WINDOWS",
+    "price": 2199.99
+  },
+  {
+    "sku": "19767601",
+    "name": "Lenovo LOQ 15.6\" Gaming (83JE01ASCF)",
+    "model": "83JE01ASCF",
+    "chip": "INTEL",
+    "detail": "Intel Core i7-13650HX",
+    "os": "WINDOWS",
+    "price": 1599.99
+  },
+  {
     "sku": "19411148",
     "name": "MSI Sword 16 HX Gaming (B14VFKG-202US)",
     "model": "B14VFKG-202US",
@@ -558,6 +648,15 @@
     "price": 249.99
   },
   {
+    "sku": "20122746",
+    "name": "ASUS ROG Flow Z13 Gaming (GZ302EA-XS96)",
+    "model": "GZ302EA-XS96",
+    "chip": "AMD",
+    "detail": "AMD Ryzen AI MAX+ 395",
+    "os": "WINDOWS",
+    "price": 2699.99
+  },
+  {
     "sku": "19861010",
     "name": "ASUS Zephyrus G14 Gaming (GA403GM-BH95-CB)",
     "model": "GA403GM-BH95-CB",
@@ -574,6 +673,60 @@
     "detail": "AMD Ryzen 9 8940HX",
     "os": "WINDOWS",
     "price": 2174.99
+  },
+  {
+    "sku": "19860981",
+    "name": "ASUS TUF Gaming A16 16\" (FA608PM-BB93-CB)",
+    "model": "FA608PM-BB93-CB",
+    "chip": "AMD",
+    "detail": "AMD Ryzen 9 8940HX",
+    "os": "WINDOWS",
+    "price": 1914.99
+  },
+  {
+    "sku": "20099720",
+    "name": "ASUS TUF Gaming A16 16\" (FX610UH-BS73-CB)",
+    "model": "FX610UH-BS73-CB",
+    "chip": "AMD",
+    "detail": "AMD Ryzen 7 260",
+    "os": "WINDOWS",
+    "price": 1499.99
+  },
+  {
+    "sku": "19319148",
+    "name": "HP Victus 15.6\" Gaming (15-fb3028ca)",
+    "model": "15-fb3028ca",
+    "chip": "AMD",
+    "detail": "AMD Ryzen AI 5 340",
+    "os": "WINDOWS",
+    "price": 1199.99
+  },
+  {
+    "sku": "19889764",
+    "name": "Acer Aspire Go 15.6\" (AG15-42P-R12Z)",
+    "model": "AG15-42P-R12Z",
+    "chip": "AMD",
+    "detail": "AMD Ryzen 7 7730U",
+    "os": "WINDOWS",
+    "price": 749.99
+  },
+  {
+    "sku": "19889761",
+    "name": "Acer Aspire Lite 15.6\" (AL15-21P-R90V)",
+    "model": "AL15-21P-R90V",
+    "chip": "AMD",
+    "detail": "AMD Ryzen 5",
+    "os": "WINDOWS",
+    "price": 649.99
+  },
+  {
+    "sku": "19185118",
+    "name": "Acer Aspire Go 15 15.6\" (AG15-21P-R4VR)",
+    "model": "AG15-21P-R4VR",
+    "chip": "AMD",
+    "detail": "AMD Ryzen 5 7520U",
+    "os": "WINDOWS",
+    "price": 749.99
   },
   {
     "sku": "20074105",
@@ -756,6 +909,24 @@
     "price": 349.99
   },
   {
+    "sku": "20180958",
+    "name": "Microsoft Surface Laptop Ultra 15\" (EP2-80681)",
+    "model": "EP2-80681",
+    "chip": "OTHER",
+    "detail": "NVIDIA RTX Spark N1X",
+    "os": "WINDOWS",
+    "price": 4449.99
+  },
+  {
+    "sku": "19852076",
+    "name": "Microsoft Surface Laptop 13.8\" (EP2-59054 Jade)",
+    "model": "EP2-59054",
+    "chip": "SNAPDRAGON",
+    "detail": "Snapdragon X2 Plus",
+    "os": "WINDOWS",
+    "price": 1899.99
+  },
+  {
     "sku": "19852132",
     "name": "Microsoft Surface Laptop (EP2-59035 Black)",
     "model": "EP2-59035",
@@ -763,6 +934,24 @@
     "detail": "Snapdragon X2 Plus",
     "os": "WINDOWS",
     "price": 1899.99
+  },
+  {
+    "sku": "19350688",
+    "name": "Samsung Galaxy Book4 Edge SE 15.6\" (NP750XQB-KA2CA)",
+    "model": "NP750XQB-KA2CA",
+    "chip": "SNAPDRAGON",
+    "detail": "Snapdragon X",
+    "os": "WINDOWS",
+    "price": 1359.99
+  },
+  {
+    "sku": "19934410",
+    "name": "Acer Aspire Lite 14\" (AL14-11M-X4HR)",
+    "model": "AL14-11M-X4HR",
+    "chip": "SNAPDRAGON",
+    "detail": "Snapdragon X",
+    "os": "WINDOWS",
+    "price": 799.99
   },
   {
     "sku": "19265461",
@@ -864,6 +1053,15 @@
     "price": 649.99
   },
   {
+    "sku": "19775248",
+    "name": "Lenovo Chromebook Plus 14\" (83SU0003CF)",
+    "model": "83SU0003CF",
+    "chip": "INTEL",
+    "detail": "Intel Core 3 N355",
+    "os": "CHROMEBOOK",
+    "price": 449.99
+  },
+  {
     "sku": "19872460",
     "name": "ASUS Chromebook Plus CX14 (CX1405CTA-BS32-CB)",
     "model": "CX1405CTA-BS32-CB",
@@ -909,6 +1107,15 @@
     "price": 329.99
   },
   {
+    "sku": "19801448",
+    "name": "ASUS Chromebook CX15 (CX1505CTAZ-BS01-CB)",
+    "model": "CX1505CTAZ-BS01-CB",
+    "chip": "INTEL",
+    "detail": "Intel Processor N50",
+    "os": "CHROMEBOOK",
+    "price": 329.99
+  },
+  {
     "sku": "19601446",
     "name": "ASUS Chromebook CX15 (CX1505CTAZ-BS01-CB)",
     "model": "CX1505CTAZ-BS01-CB",
@@ -925,6 +1132,15 @@
     "detail": "MediaTek Kompanio 838",
     "os": "CHROMEBOOK",
     "price": 474.99
+  },
+  {
+    "sku": "19826852",
+    "name": "ASUS Chromebook CM14 (CM1405CM4A-BB01-CB)",
+    "model": "CM1405CM4A-BB01-CB",
+    "chip": "MEDIATEK",
+    "detail": "MediaTek Kompanio 540",
+    "os": "CHROMEBOOK",
+    "price": 259.99
   },
   {
     "sku": "19883071",
