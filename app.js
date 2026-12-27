@@ -1,7 +1,7 @@
 (() => {
   const DEFAULT_KEY = "";
   const REMOTE_SKUS_URL = "https://raw.githubusercontent.com/kousha96/womenji/main/skus.json";
-  const MODELS = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
+  const MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3-flash-preview"];
   const SKUS = Object.assign({}, window.VERIFIED_SKUS || {}, JSON.parse(localStorage.getItem("wmj_remote_skus") || "{}"));
 
   const ACCENT_HEX = {

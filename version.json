@@ -1,6 +1,6 @@
 {
-  "versionCode": 42,
-  "versionName": "4.9.7",
+  "versionCode": 43,
+  "versionName": "4.9.8",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "ALL Intel Core Ultra devices count as EVO (fixes 5 vs 8 EVO mismatch when Ultra desktops are included)"
+  "notes": "Much faster AI Vision scans: skips rate-limited Gemini 3 Flash Preview (429) immediately and uses fast Flash Lite models + optimized image size"
 }
