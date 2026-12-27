@@ -125,7 +125,7 @@
   }
   function isEvo(it) {
     const text = `${it.name} ${it.detail}`;
-    return !isDesktopItem(it) && /(\bEVO\b|\bCORE\s*ULTRA\b|\bULTRA\s*[3579]\b)/i.test(text);
+    return /(\bEVO\b|\bCORE\s*ULTRA\b|\bULTRA\s*[3579]\b)/i.test(text);
   }
   function detectBrand(text) {
     const u = (text || "").toUpperCase();

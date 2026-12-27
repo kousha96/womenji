@@ -1,6 +1,6 @@
 {
-  "versionCode": 41,
-  "versionName": "4.9.6",
+  "versionCode": 42,
+  "versionName": "4.9.7",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Intel Summary includes 0007 desktops under their brand & processor (and Gaming) without a separate Desktop processor box, while keeping the Desktops (0007) category filter"
+  "notes": "ALL Intel Core Ultra devices count as EVO (fixes 5 vs 8 EVO mismatch when Ultra desktops are included)"
 }
