@@ -18,6 +18,15 @@ window.VERIFIED_SKUS = {
     "os": "MACBOOK",
     "price": 4799.99
   },
+  "19791115": {
+    "sku": "19791115",
+    "name": "Apple MacBook Pro 14.2\" (MGDR4LL/A)",
+    "model": "MGDR4LL/A",
+    "chip": "APPLE",
+    "detail": "Apple M5 Pro",
+    "os": "MACBOOK",
+    "price": 3180.0
+  },
   "19791133": {
     "sku": "19791133",
     "name": "Apple MacBook Pro 16.2\" (MGEA4LL/A)",
@@ -98,6 +107,15 @@ window.VERIFIED_SKUS = {
     "detail": "Apple M5",
     "os": "MACBOOK",
     "price": 1839.99
+  },
+  "19790682": {
+    "sku": "19790682",
+    "name": "Apple MacBook Air 15.3\" (MDVF4LL/A)",
+    "model": "MDVF4LL/A",
+    "chip": "APPLE",
+    "detail": "Apple M5",
+    "os": "MACBOOK",
+    "price": 2409.99
   },
   "19790684": {
     "sku": "19790684",
@@ -243,6 +261,15 @@ window.VERIFIED_SKUS = {
     "os": "MACBOOK",
     "price": 2399.99
   },
+  "19495792": {
+    "sku": "19495792",
+    "name": "Apple MacBook Pro 14\" Space Black (MDE34LL/A)",
+    "model": "MDE34LL/A",
+    "chip": "APPLE",
+    "detail": "Apple M5",
+    "os": "MACBOOK",
+    "price": 2699.99
+  },
   "19495785": {
     "sku": "19495785",
     "name": "Apple MacBook Pro 14\" Silver FR (MDE54C/A)",
@@ -314,6 +341,24 @@ window.VERIFIED_SKUS = {
     "detail": "Intel Core Ultra 7 355",
     "os": "WINDOWS",
     "price": 1499.99
+  },
+  "19775247": {
+    "sku": "19775247",
+    "name": "Lenovo IdeaPad Slim 3i 15.3\" (83UR006FCF)",
+    "model": "83UR006FCF",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 5 322",
+    "os": "WINDOWS",
+    "price": 1199.99
+  },
+  "19767706": {
+    "sku": "19767706",
+    "name": "Lenovo Yoga 7i 14\" 2-in-1 (83TC0007CF)",
+    "model": "83TC0007CF",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 5 322",
+    "os": "WINDOWS",
+    "price": 1299.99
   },
   "19435569": {
     "sku": "19435569",
@@ -495,6 +540,15 @@ window.VERIFIED_SKUS = {
     "os": "WINDOWS",
     "price": 699.99
   },
+  "20122563": {
+    "sku": "20122563",
+    "name": "Acer Swift Air 14 (SFA14-I31-587A)",
+    "model": "SFA14-I31-587A",
+    "chip": "INTEL",
+    "detail": "Intel Core 5 320",
+    "os": "WINDOWS",
+    "price": 699.99
+  },
   "20142408": {
     "sku": "20142408",
     "name": "Acer Nitro Lite 16 Gaming (NL16-71G-51YX)",
@@ -521,6 +575,15 @@ window.VERIFIED_SKUS = {
     "detail": "Intel Core 5 120U",
     "os": "WINDOWS",
     "price": 799.99
+  },
+  "19922393": {
+    "sku": "19922393",
+    "name": "Acer Aspire Go 16 (AG16-71P-749V)",
+    "model": "AG16-71P-749V",
+    "chip": "INTEL",
+    "detail": "Intel Core 7 150U",
+    "os": "WINDOWS",
+    "price": 899.99
   },
   "19940872": {
     "sku": "19940872",
@@ -647,6 +710,15 @@ window.VERIFIED_SKUS = {
     "detail": "Intel Processor N100",
     "os": "WINDOWS",
     "price": 249.99
+  },
+  "19182498": {
+    "sku": "19182498",
+    "name": "HP 15.6\" Laptop (15-fd0118ca)",
+    "model": "15-fd0118ca",
+    "chip": "INTEL",
+    "detail": "Intel Processor N100",
+    "os": "WINDOWS",
+    "price": 329.99
   },
   "20122746": {
     "sku": "20122746",
@@ -1278,6 +1350,24 @@ window.VERIFIED_SKUS = {
     "os": "WINDOWS",
     "price": 1999.99
   },
+  "19726431": {
+    "sku": "19726431",
+    "name": "Thermaltake LCGS View Gaming (i1470-270B)",
+    "model": "TT View i1470-270B",
+    "chip": "INTEL",
+    "detail": "Intel Core i7-14700F",
+    "os": "WINDOWS",
+    "price": 2499.99
+  },
+  "17935151": {
+    "sku": "17935151",
+    "name": "Acer Aspire TC Desktop (TC-1785-EB13)",
+    "model": "TC-1785-EB13",
+    "chip": "INTEL",
+    "detail": "Intel Core i5-14400",
+    "os": "WINDOWS",
+    "price": 899.99
+  },
   "20250227": {
     "sku": "20250227",
     "name": "Apple iMac 24\" Silver 10-Core (2026)",
@@ -1286,6 +1376,15 @@ window.VERIFIED_SKUS = {
     "detail": "Apple M6",
     "os": "MACBOOK",
     "price": 1699.99
+  },
+  "18617968": {
+    "sku": "18617968",
+    "name": "Apple iMac 24\" Blue EN (M4 / 24GB / 512GB)",
+    "model": "IMACM4 BL 24G 512 EN",
+    "chip": "APPLE",
+    "detail": "Apple M4",
+    "os": "MACBOOK",
+    "price": 1999.99
   },
   "18617974": {
     "sku": "18617974",

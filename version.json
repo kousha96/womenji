@@ -1,6 +1,6 @@
 {
-  "versionCode": 37,
-  "versionName": "4.9.2",
+  "versionCode": 38,
+  "versionName": "4.9.3",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Intel mode now omits returns, net calculations, and 0-sale rows (sales-only), while Google and Apple modes keep full returns & net"
+  "notes": "Added 11 newly verified Best Buy CA SKUs (0007 desktops, MacBook Pro/Air variants, Lenovo Yoga/IdeaPad, Acer Aspire Go/Swift Air, HP 15) to live catalog (158 SKUs)"
 }
