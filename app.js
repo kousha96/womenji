@@ -138,6 +138,8 @@
     if (/LENOVO|YOGA|IDEAPAD|THINKPAD|LEGION|\bLOQ\b|\b8[23][A-Z0-9]{2}00/.test(u)) return "Lenovo";
     if (/MACBOOK|APPLE|IMAC|MAC MINI|\b(MBP|MBA|MBN)\b/.test(u)) return "Apple";
     if (/MICROSOFT|SURFACE|SRFC/.test(u)) return "Microsoft";
+    if (/THERMALTAKE|TT VIEW|LCGS|\bI14[67]0/.test(u)) return "Thermaltake";
+    if (/CYBERPOWER|CYPP|\bGXI\d/.test(u)) return "CyberPowerPC";
     return "Other";
   }
   function intelTier(text) {
@@ -274,7 +276,7 @@
   }
 
   function renderIntelCard(devices) {
-    const intelDevs = devices.filter((d) => d.chip === "INTEL" && !isDesktopItem(d));
+    const intelDevs = devices.filter((d) => d.chip === "INTEL");
     if (!intelDevs.length) return "";
     const units = intelDevs.reduce((a, b) => a + Math.max(0, b.qty), 0);
     const gross = intelDevs.reduce((a, b) => a + effectiveSales(b), 0);
