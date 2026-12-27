@@ -292,13 +292,21 @@
     const byBrand = {};
     const cbTiers = {};
     let cbUnits = 0;
+    const gbBrands = {};
+    const gbTiers = {};
+    let gbUnits = 0;
     intelDevs.forEach((d) => {
       const u = Math.max(0, d.qty);
       const t = intelTier(`${d.detail} ${d.name}`);
       tiers[t] = (tiers[t] || 0) + u;
-      if (d.os === "CHROMEBOOK" || d.os === "GOOGLEBOOK") {
+      if (d.os === "CHROMEBOOK") {
         cbUnits += u;
         cbTiers[t] = (cbTiers[t] || 0) + u;
+      } else if (d.os === "GOOGLEBOOK") {
+        gbUnits += u;
+        const br = detectBrand(`${d.name} ${d.model}`);
+        gbBrands[br] = (gbBrands[br] || 0) + u;
+        gbTiers[t] = (gbTiers[t] || 0) + u;
       } else {
         const br = detectBrand(`${d.name} ${d.model}`);
         if (!byBrand[br]) byBrand[br] = { units: 0, series: {}, tiers: {}, gaming: 0 };
@@ -318,6 +326,7 @@
       return `<div style="margin-top:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06);"><div style="font-weight:700; font-size:13px;">${br} — ${info.units}</div><div style="margin-top:4px;">${chips}</div></div>`;
     }).join("");
     const cbHtml = cbUnits > 0 ? `<div style="margin-top:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06);"><div style="font-weight:700; font-size:13px;">Chromebook — ${cbUnits}</div><div style="margin-top:4px;">${Object.entries(cbTiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t} - ${c}</span>`).join("")}</div></div>` : "";
+    const gbHtml = gbUnits > 0 ? `<div style="margin-top:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06);"><div style="font-weight:700; font-size:13px;">Googlebook — ${gbUnits}</div><div style="margin-top:4px;">${Object.entries(gbBrands).sort((a, b) => b[1] - a[1]).map(([br, c]) => `<span class="brand-pill">${br} - ${c}</span>`).join("")}${Object.entries(gbTiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t} - ${c}</span>`).join("")}</div></div>` : "";
     return `
       <div class="card INTEL">
         <div style="display:flex; justify-content:space-between; font-weight:800;">
@@ -332,6 +341,7 @@
         <div>${Object.entries(tiers).sort((a, b) => b[1] - a[1]).map(([t, u]) => `<span class="brand-pill" style="cursor:pointer;" data-qtag="TIER:${t}" data-qchip="INTEL">${t}: ${u}</span>`).join("")}</div>
         ${brandHtml}
         ${cbHtml}
+        ${gbHtml}
       </div>
     `;
   }

@@ -1,6 +1,6 @@
 {
-  "versionCode": 44,
-  "versionName": "4.9.9",
+  "versionCode": 45,
+  "versionName": "4.9.10",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Restored SARs printout pricing & ASP calculations across all modes for exact till-report totals"
+  "notes": "Intel Summary now shows Googlebook in its own separate box below Chromebook (with brand & CPU) whenever present"
 }
