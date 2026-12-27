@@ -274,7 +274,6 @@
         </div>
         <div class="tally-grid">
           <div class="kpi"><div class="k">Gross Sales</div><div class="v">${fmtWhole(gross)}</div></div>
-          <div class="kpi"><div class="k">Net Revenue</div><div class="v">${fmtWhole(net)}</div></div>
           <div class="kpi"><div class="k">ASP</div><div class="v">${fmtPrice(asp)}</div></div>
           <div class="kpi" style="cursor:pointer;" data-qtag="GAMING" data-qchip="INTEL"><div class="k">Gaming</div><div class="v">${gaming}</div></div>
           <div class="kpi" style="cursor:pointer;" data-qtag="EVO" data-qchip="INTEL"><div class="k">EVO</div><div class="v">${evo}</div></div>
@@ -531,6 +530,7 @@
     const q = state.search.trim().toLowerCase();
     const hasFilter = Boolean(state.chipFilter || state.typeFilter || state.quickTag || q);
     const visible = (hasFilter ? devices : state.items).filter((i) => {
+      if (state.workspace === "INTEL" && (i.qty || 0) <= 0) return false;
       if (state.chipFilter && i.chip !== state.chipFilter) return false;
       if (state.typeFilter === "DESKTOP" && !isDesktopItem(i)) return false;
       else if (state.typeFilter === "WINDOWS" && (i.os !== "WINDOWS" || isDesktopItem(i))) return false;
@@ -575,7 +575,7 @@
             <div style="font-weight:800;">Qty ${item.qty}</div>
             <div style="font-size:12px; font-weight:700;">${ea}</div>
             ${tot ? `<div style="font-size:11px; color:var(--muted);">${tot}</div>` : ""}
-            ${item.retQty < 0 ? `<div style="font-size:11px; color:#ef4444;">Ret ${item.retQty} • Net ${item.netQty}</div>` : ""}
+            ${(state.workspace !== "INTEL" && item.retQty < 0) ? `<div style="font-size:11px; color:#ef4444;">Ret ${item.retQty} • Net ${item.netQty}</div>` : ""}
           </div>
         </div>
       `;

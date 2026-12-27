@@ -1,6 +1,6 @@
 {
-  "versionCode": 36,
-  "versionName": "4.9.1",
+  "versionCode": 37,
+  "versionName": "4.9.2",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Fixes A16 MacBook bug, 1-digit cross-photo duplicate SKUs, adds 24 new verified SKUs, 2x faster scanning, collapsible cards, and Google top layout"
+  "notes": "Intel mode now omits returns, net calculations, and 0-sale rows (sales-only), while Google and Apple modes keep full returns & net"
 }
