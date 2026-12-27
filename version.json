@@ -1,6 +1,6 @@
 {
-  "versionCode": 38,
-  "versionName": "4.9.3",
+  "versionCode": 39,
+  "versionName": "4.9.4",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Added 11 newly verified Best Buy CA SKUs (0007 desktops, MacBook Pro/Air variants, Lenovo Yoga/IdeaPad, Acer Aspire Go/Swift Air, HP 15) to live catalog (158 SKUs)"
+  "notes": "Background scanning support on Android via Foreground Service + live progress notification when you leave the app"
 }
