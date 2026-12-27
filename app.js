@@ -170,13 +170,18 @@
     return null;
   }
   function displayUnitPrice(item) {
+    const tillEach = item.qty > 0 && item.amt > 0 ? item.amt / item.qty : null;
     const catPrice = item.catalogPrice && item.catalogPrice > 0 ? Number(item.catalogPrice) : null;
-    if (catPrice != null) return catPrice;
-    return item.qty > 0 && item.amt > 0 ? item.amt / item.qty : null;
+    if (tillEach != null && catPrice != null && hasCents(catPrice) && Math.abs(catPrice - tillEach) <= 1.05) {
+      return catPrice;
+    }
+    return tillEach ?? catPrice;
   }
   function effectiveSales(item) {
-    const up = displayUnitPrice(item);
-    return item.qty > 0 && up != null ? up * item.qty : 0;
+    if (item.qty <= 0) return 0;
+    if (item.amt > 0) return item.amt;
+    const catPrice = item.catalogPrice && item.catalogPrice > 0 ? Number(item.catalogPrice) : null;
+    return catPrice != null ? catPrice * item.qty : 0;
   }
 
   function classifyRawRow(r) {
