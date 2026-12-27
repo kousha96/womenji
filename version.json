@@ -1,6 +1,6 @@
 {
-  "versionCode": 39,
-  "versionName": "4.9.4",
+  "versionCode": 40,
+  "versionName": "4.9.5",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Background scanning support on Android via Foreground Service + live progress notification when you leave the app"
+  "notes": "Best Buy CA website pricing for ASP/sales across all modes, all Core Ultra laptops counted as EVO (including Gaming), separate Intel Chromebook summary box, and clean short tier/series labels"
 }

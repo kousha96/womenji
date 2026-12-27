@@ -125,7 +125,7 @@
   }
   function isEvo(it) {
     const text = `${it.name} ${it.detail}`;
-    return !isGaming(text) && !isDesktopItem(it) && /\b(EVO|CORE\s*ULTRA)\b/i.test(text);
+    return !isDesktopItem(it) && /(\bEVO\b|\bCORE\s*ULTRA\b|\bULTRA\s*[3579]\b)/i.test(text);
   }
   function detectBrand(text) {
     const u = (text || "").toUpperCase();
@@ -142,21 +142,39 @@
   }
   function intelTier(text) {
     const u = text.toUpperCase();
-    let m = u.match(/CORE\s*ULTRA\s*([3579])[\s-]*([123])\d{2}/);
-    if (m) return `Core Ultra ${m[1]} Series ${m[2]}`;
-    m = u.match(/CORE\s*(?:I([3579])|[3579])\s*[- ]?N?\d{3,4}/);
-    if (m) return m[0].includes("I") ? `Core i${m[1]}` : `Core ${m[0].match(/[3579]/)[0]}`;
-    if (/\bN(?:50|95|100|150|200|305)\b/.test(u)) return "Intel N-Series";
+    let m = u.match(/CORE\s*ULTRA\s*([3579])/);
+    if (m) return `Ultra ${m[1]}`;
+    m = u.match(/\bULTRA\s*([3579])\b/);
+    if (m) return `Ultra ${m[1]}`;
+    m = u.match(/\b(?:CORE\s*)?I([3579])[-\s]?\d{4,5}/);
+    if (m) return `i${m[1]}`;
+    m = u.match(/\bCORE\s*([3579])[\s-]+N?\d{3}/);
+    if (m) return `Core ${m[1]}`;
+    m = u.match(/\bCORE\s*([3579])\b/);
+    if (m) return `Core ${m[1]}`;
+    if (/\bN(?:50|95|97|100|150|200|250|300|305)\b/.test(u)) return "N Processor";
     if (u.includes("CELERON")) return "Celeron";
     return "Intel (Other)";
   }
-  function displayUnitPrice(item) {
-    const tillEach = item.qty > 0 && item.amt > 0 ? item.amt / item.qty : null;
-    const catPrice = item.catalogPrice && item.catalogPrice > 0 ? Number(item.catalogPrice) : null;
-    if (tillEach != null && catPrice != null && hasCents(catPrice) && Math.abs(catPrice - tillEach) <= 1.05) {
-      return catPrice;
+  function intelSeries(text) {
+    const u = text.toUpperCase();
+    const m = u.match(/CORE\s*ULTRA\s*[3579][\s-]*([123])\d{2}/);
+    if (m) return `Series ${m[1]}`;
+    if (/CORE\s*ULTRA|\bULTRA\s*[3579]\b/.test(u)) {
+      if (/\bSERIES\s*3\b/.test(u)) return "Series 3";
+      if (/\bSERIES\s*2\b/.test(u)) return "Series 2";
+      if (/\bSERIES\s*1\b/.test(u)) return "Series 1";
     }
-    return tillEach ?? catPrice;
+    return null;
+  }
+  function displayUnitPrice(item) {
+    const catPrice = item.catalogPrice && item.catalogPrice > 0 ? Number(item.catalogPrice) : null;
+    if (catPrice != null) return catPrice;
+    return item.qty > 0 && item.amt > 0 ? item.amt / item.qty : null;
+  }
+  function effectiveSales(item) {
+    const up = displayUnitPrice(item);
+    return item.qty > 0 && up != null ? up * item.qty : 0;
   }
 
   function classifyRawRow(r) {
@@ -256,30 +274,57 @@
   }
 
   function renderIntelCard(devices) {
-    const intelDevs = devices.filter((d) => d.chip === "INTEL");
+    const intelDevs = devices.filter((d) => d.chip === "INTEL" && !isDesktopItem(d));
     if (!intelDevs.length) return "";
     const units = intelDevs.reduce((a, b) => a + Math.max(0, b.qty), 0);
-    const gross = intelDevs.reduce((a, b) => a + Math.max(0, b.amt), 0);
-    const net = intelDevs.reduce((a, b) => a + b.netAmt, 0);
+    const gross = intelDevs.reduce((a, b) => a + effectiveSales(b), 0);
     const asp = units ? gross / units : 0;
     const gaming = intelDevs.filter((d) => isGaming(`${d.name} ${d.detail}`)).reduce((a, b) => a + Math.max(0, b.qty), 0);
     const evo = intelDevs.filter((d) => isEvo(d)).reduce((a, b) => a + Math.max(0, b.qty), 0);
-    const desktops = intelDevs.filter((d) => isDesktopItem(d)).reduce((a, b) => a + Math.max(0, b.qty), 0);
     const tiers = {};
-    intelDevs.forEach((d) => { const t = intelTier(`${d.detail} ${d.name}`); tiers[t] = (tiers[t] || 0) + Math.max(0, d.qty); });
+    const byBrand = {};
+    const cbTiers = {};
+    let cbUnits = 0;
+    intelDevs.forEach((d) => {
+      const u = Math.max(0, d.qty);
+      const t = intelTier(`${d.detail} ${d.name}`);
+      tiers[t] = (tiers[t] || 0) + u;
+      if (d.os === "CHROMEBOOK" || d.os === "GOOGLEBOOK") {
+        cbUnits += u;
+        cbTiers[t] = (cbTiers[t] || 0) + u;
+      } else {
+        const br = detectBrand(`${d.name} ${d.model}`);
+        if (!byBrand[br]) byBrand[br] = { units: 0, series: {}, tiers: {}, gaming: 0 };
+        byBrand[br].units += u;
+        byBrand[br].tiers[t] = (byBrand[br].tiers[t] || 0) + u;
+        const ser = intelSeries(`${d.detail} ${d.name}`);
+        if (ser) byBrand[br].series[ser] = (byBrand[br].series[ser] || 0) + u;
+        if (isGaming(`${d.name} ${d.detail}`)) byBrand[br].gaming += u;
+      }
+    });
+    const brandHtml = Object.entries(byBrand).sort((a, b) => b[1].units - a[1].units).map(([br, info]) => {
+      const chips = [
+        ...Object.entries(info.series).sort().map(([s, c]) => `<span class="brand-pill">${s} - ${c}</span>`),
+        ...Object.entries(info.tiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t} - ${c}</span>`),
+        ...(info.gaming > 0 ? [`<span class="brand-pill">Gaming - ${info.gaming}</span>`] : [])
+      ].join("");
+      return `<div style="margin-top:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06);"><div style="font-weight:700; font-size:13px;">${br} — ${info.units}</div><div style="margin-top:4px;">${chips}</div></div>`;
+    }).join("");
+    const cbHtml = cbUnits > 0 ? `<div style="margin-top:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06);"><div style="font-weight:700; font-size:13px;">Chromebook — ${cbUnits}</div><div style="margin-top:4px;">${Object.entries(cbTiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t} - ${c}</span>`).join("")}</div></div>` : "";
     return `
       <div class="card INTEL">
         <div style="display:flex; justify-content:space-between; font-weight:800;">
           <span>Intel Summary &amp; Tally</span><span>${units} sold</span>
         </div>
         <div class="tally-grid">
-          <div class="kpi"><div class="k">Gross Sales</div><div class="v">${fmtWhole(gross)}</div></div>
+          <div class="kpi"><div class="k">Gross Sales</div><div class="v">${fmtWhole(Math.round(gross))}</div></div>
           <div class="kpi"><div class="k">ASP</div><div class="v">${fmtPrice(asp)}</div></div>
           <div class="kpi" style="cursor:pointer;" data-qtag="GAMING" data-qchip="INTEL"><div class="k">Gaming</div><div class="v">${gaming}</div></div>
           <div class="kpi" style="cursor:pointer;" data-qtag="EVO" data-qchip="INTEL"><div class="k">EVO</div><div class="v">${evo}</div></div>
-          <div class="kpi" style="cursor:pointer;" data-qtype="DESKTOP" data-qchip="INTEL"><div class="k">Desktops</div><div class="v">${desktops}</div></div>
         </div>
         <div>${Object.entries(tiers).sort((a, b) => b[1] - a[1]).map(([t, u]) => `<span class="brand-pill" style="cursor:pointer;" data-qtag="TIER:${t}" data-qchip="INTEL">${t}: ${u}</span>`).join("")}</div>
+        ${brandHtml}
+        ${cbHtml}
       </div>
     `;
   }
