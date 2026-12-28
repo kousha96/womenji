@@ -16,7 +16,7 @@
   const state = {
     items: JSON.parse(localStorage.getItem("wmj_items") || "[]"),
     history: JSON.parse(localStorage.getItem("wmj_history") || "[]"),
-    activeTab: (JSON.parse(localStorage.getItem("wmj_items") || "[]")).length ? "RESULTS" : "SCAN",
+    activeTab: "SCAN",
     chipFilter: null,
     typeFilter: null,
     quickTag: null,
@@ -31,7 +31,11 @@
   if (wsEl) wsEl.value = state.workspace;
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    let swReloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!swReloading) { swReloading = true; window.location.reload(); }
+    });
+    navigator.serviceWorker.register("./sw.js").then((reg) => reg.update().catch(() => {})).catch(() => {});
   }
 
   const $ = (id) => document.getElementById(id);
@@ -301,6 +305,7 @@
     let gbUnits = 0;
     intelDevs.forEach((d) => {
       const u = Math.max(0, d.qty);
+      if (u <= 0) return;
       const t = intelTier(`${d.detail} ${d.name}`);
       tiers[t] = (tiers[t] || 0) + u;
       if (d.os === "CHROMEBOOK") {
@@ -712,14 +717,24 @@
       };
     });
     setTab(state.activeTab);
+    if ($("settingsBtn")) {
+      $("settingsBtn").textContent = state.apiKey ? "⚙️ AI Vision: On" : "⚙️ AI Vision: Off";
+    }
+    if ($("lastScanBanner")) {
+      if (devices.length > 0) {
+        $("lastScanBanner").classList.remove("hidden");
+        $("lastScanSub").textContent = `${totalUnits} units across ${devices.length} SKUs`;
+      } else {
+        $("lastScanBanner").classList.add("hidden");
+      }
+    }
   }
 
-  $("photoInput").onchange = async (e) => {
-    const files = Array.from(e.target.files || []);
+  async function handlePhotoFiles(files) {
     if (!files.length) return;
     if (!state.apiKey) {
       $("settingsModal").classList.add("open");
-      setStatus("Enter your Gemini API key in API Key settings to scan photos.");
+      setStatus("Enter your Gemini API key in AI Vision settings to scan photos.");
       return;
     }
     const bySku = new Map();
@@ -738,7 +753,19 @@
     setStatus(`Scanned ${devs.length} devices.`);
     saveAndRender(files.length > 1 ? `AI Vision (${files.length} Photos)` : "AI Vision Scan");
     setTab("RESULTS");
-  };
+  }
+
+  $("photoInput").onchange = (e) => handlePhotoFiles(Array.from(e.target.files || []));
+  if ($("cameraInput")) $("cameraInput").onchange = (e) => handlePhotoFiles(Array.from(e.target.files || []));
+  if ($("lastScanBanner")) $("lastScanBanner").onclick = () => setTab("RESULTS");
+  if ($("csvImportInput")) {
+    $("csvImportInput").onchange = async (e) => {
+      const f = (e.target.files || [])[0];
+      if (!f) return;
+      $("pasteArea").value = await f.text();
+      $("pasteGo").click();
+    };
+  }
 
   $("pasteBtn").onclick = () => $("pasteModal").classList.add("open");
   $("pasteCancel").onclick = () => $("pasteModal").classList.remove("open");
