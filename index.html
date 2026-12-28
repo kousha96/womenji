@@ -48,8 +48,8 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-      background: var(--bg); color: var(--fg);
-      padding: calc(env(safe-area-inset-top) + 6px) 16px calc(env(safe-area-inset-bottom) + 88px) 16px;
+      background: var(--bg); color: var(--fg); min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 6px) 16px calc(env(safe-area-inset-bottom) + 76px) 16px;
       max-width: 1080px; margin-inline: auto;
     }
     .hidden { display: none !important; }
@@ -88,7 +88,7 @@
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
       background: var(--card2); border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px) 8px;
+      padding: 6px 8px calc(env(safe-area-inset-bottom) + 2px) 8px;
       gap: 4px;
     }
     .nav-btn {
