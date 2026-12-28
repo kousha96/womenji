@@ -15,6 +15,8 @@
 
   const state = {
     items: JSON.parse(localStorage.getItem("wmj_items") || "[]"),
+    history: JSON.parse(localStorage.getItem("wmj_history") || "[]"),
+    activeTab: (JSON.parse(localStorage.getItem("wmj_items") || "[]")).length ? "RESULTS" : "SCAN",
     chipFilter: null,
     typeFilter: null,
     quickTag: null,
@@ -290,6 +292,8 @@
     const evo = intelDevs.filter((d) => isEvo(d)).reduce((a, b) => a + Math.max(0, b.qty), 0);
     const tiers = {};
     const byBrand = {};
+    let cbDollars = 0;
+    let gbDollars = 0;
     const cbTiers = {};
     let cbUnits = 0;
     const gbBrands = {};
@@ -302,35 +306,42 @@
       if (d.os === "CHROMEBOOK") {
         cbUnits += u;
         cbTiers[t] = (cbTiers[t] || 0) + u;
+        cbDollars += effectiveSales(d);
       } else if (d.os === "GOOGLEBOOK") {
         gbUnits += u;
+        gbDollars += effectiveSales(d);
         const br = detectBrand(`${d.name} ${d.model}`);
         gbBrands[br] = (gbBrands[br] || 0) + u;
         gbTiers[t] = (gbTiers[t] || 0) + u;
       } else {
         const br = detectBrand(`${d.name} ${d.model}`);
-        if (!byBrand[br]) byBrand[br] = { units: 0, series: {}, tiers: {}, gaming: 0 };
+        if (!byBrand[br]) byBrand[br] = { units: 0, dollars: 0, series: {}, tiers: {}, gaming: 0, evo: 0 };
         byBrand[br].units += u;
+        byBrand[br].dollars += effectiveSales(d);
         byBrand[br].tiers[t] = (byBrand[br].tiers[t] || 0) + u;
         const ser = intelSeries(`${d.detail} ${d.name}`);
         if (ser) byBrand[br].series[ser] = (byBrand[br].series[ser] || 0) + u;
         if (isGaming(`${d.name} ${d.detail}`)) byBrand[br].gaming += u;
+        if (isEvo(d)) byBrand[br].evo += u;
       }
     });
+    const maxBr = Math.max(1, ...Object.values(byBrand).map((v) => v.units), cbUnits, gbUnits);
     const brandHtml = Object.entries(byBrand).sort((a, b) => b[1].units - a[1].units).map(([br, info]) => {
       const chips = [
-        ...Object.entries(info.series).sort().map(([s, c]) => `<span class="brand-pill">${s} - ${c}</span>`),
-        ...Object.entries(info.tiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t} - ${c}</span>`),
-        ...(info.gaming > 0 ? [`<span class="brand-pill">Gaming - ${info.gaming}</span>`] : [])
+        ...Object.entries(info.series).sort().map(([s, c]) => `<span class="brand-pill">${s}: ${c}</span>`),
+        ...Object.entries(info.tiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t}: ${c}</span>`),
+        ...(info.gaming > 0 ? [`<span class="brand-pill">Gaming: ${info.gaming}</span>`] : []),
+        ...(info.evo > 0 ? [`<span class="brand-pill">EVO: ${info.evo}</span>`] : [])
       ].join("");
-      return `<div style="margin-top:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06);"><div style="font-weight:700; font-size:13px;">${br} — ${info.units}</div><div style="margin-top:4px;">${chips}</div></div>`;
+      const pct = Math.max(4, Math.round((info.units / maxBr) * 100));
+      return `<div class="sub-row" data-qtag="BRAND:${br}" data-qchip="INTEL"><div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;"><span>${br} — ${info.units}</span><span>${fmtWhole(Math.round(info.dollars))}</span></div><div class="mini-bar"><div style="width:${pct}%; background:${ACCENT_HEX.INTEL};"></div></div><div style="margin-top:4px;">${chips}</div></div>`;
     }).join("");
-    const cbHtml = cbUnits > 0 ? `<div style="margin-top:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06);"><div style="font-weight:700; font-size:13px;">Chromebook — ${cbUnits}</div><div style="margin-top:4px;">${Object.entries(cbTiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t} - ${c}</span>`).join("")}</div></div>` : "";
-    const gbHtml = gbUnits > 0 ? `<div style="margin-top:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06);"><div style="font-weight:700; font-size:13px;">Googlebook — ${gbUnits}</div><div style="margin-top:4px;">${Object.entries(gbBrands).sort((a, b) => b[1] - a[1]).map(([br, c]) => `<span class="brand-pill">${br} - ${c}</span>`).join("")}${Object.entries(gbTiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t} - ${c}</span>`).join("")}</div></div>` : "";
+    const cbHtml = cbUnits > 0 ? `<div class="sub-row" data-qtag="BRAND:Chromebook" data-qchip="INTEL"><div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;"><span>Chromebook — ${cbUnits}</span><span>${fmtWhole(Math.round(cbDollars))}</span></div><div class="mini-bar"><div style="width:${Math.max(4, Math.round((cbUnits / maxBr) * 100))}%; background:${ACCENT_HEX.INTEL};"></div></div><div style="margin-top:4px;">${Object.entries(cbTiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t}: ${c}</span>`).join("")}</div></div>` : "";
+    const gbHtml = gbUnits > 0 ? `<div class="sub-row" data-qtag="BRAND:Googlebook" data-qchip="INTEL"><div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;"><span>Googlebook — ${gbUnits}</span><span>${fmtWhole(Math.round(gbDollars))}</span></div><div class="mini-bar"><div style="width:${Math.max(4, Math.round((gbUnits / maxBr) * 100))}%; background:${ACCENT_HEX.INTEL};"></div></div><div style="margin-top:4px;">${Object.entries(gbBrands).sort((a, b) => b[1] - a[1]).map(([br, c]) => `<span class="brand-pill">${br}: ${c}</span>`).join("")}${Object.entries(gbTiers).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="brand-pill">${t}: ${c}</span>`).join("")}</div></div>` : "";
     return `
       <div class="card INTEL">
-        <div style="display:flex; justify-content:space-between; font-weight:800;">
-          <span>Intel Summary &amp; Tally</span><span>${units} sold</span>
+        <div style="display:flex; justify-content:space-between; font-weight:800; align-items:center;">
+          <span>Intel Summary &amp; Tally</span><span class="badge INTEL">${units} sold</span>
         </div>
         <div class="tally-grid">
           <div class="kpi"><div class="k">Gross Sales</div><div class="v">${fmtWhole(Math.round(gross))}</div></div>
@@ -338,7 +349,7 @@
           <div class="kpi" style="cursor:pointer;" data-qtag="GAMING" data-qchip="INTEL"><div class="k">Gaming</div><div class="v">${gaming}</div></div>
           <div class="kpi" style="cursor:pointer;" data-qtag="EVO" data-qchip="INTEL"><div class="k">EVO</div><div class="v">${evo}</div></div>
         </div>
-        <div>${Object.entries(tiers).sort((a, b) => b[1] - a[1]).map(([t, u]) => `<span class="brand-pill" style="cursor:pointer;" data-qtag="TIER:${t}" data-qchip="INTEL">${t}: ${u}</span>`).join("")}</div>
+        <div style="font-size:11px; font-weight:700; opacity:0.8; margin-top:4px;">By Brand (tap to filter)</div>
         ${brandHtml}
         ${cbHtml}
         ${gbHtml}
@@ -471,8 +482,31 @@
     `;
   }
 
-  function saveAndRender() {
+  function setTab(tab) {
+    state.activeTab = tab;
+    $("tabScan").classList.toggle("hidden", tab !== "SCAN");
+    $("tabResults").classList.toggle("hidden", tab !== "RESULTS");
+    $("tabSummary").classList.toggle("hidden", tab !== "SUMMARY");
+    $("tabSaved").classList.toggle("hidden", tab !== "SAVED");
+    document.querySelectorAll("[data-nav]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-nav") === tab);
+    });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function saveAndRender(label = "Scan") {
     localStorage.setItem("wmj_items", JSON.stringify(state.items));
+    if (state.items.length) {
+      const devUnits = state.items.filter((i) => !i.nonDevice).reduce((a, b) => a + Math.max(0, b.qty), 0);
+      const entry = {
+        id: String(Date.now()),
+        label: `${label} • ${new Date().toLocaleDateString()}`,
+        units: devUnits,
+        items: state.items
+      };
+      state.history = [entry, ...state.history.filter((h) => h.id !== entry.id)].slice(0, 15);
+      localStorage.setItem("wmj_history", JSON.stringify(state.history));
+    }
     render();
   }
 
@@ -542,12 +576,7 @@
         tallyHtml = renderIntelCard(devices) + renderGoogleCard(devices, true);
       }
     }
-    $("tallyWrap").innerHTML = tallyHtml;
-    if (state.workspace === "GOOGLE" && devices.length) {
-      $("tallyWrap").parentNode.insertBefore($("tallyWrap"), $("stripBar"));
-    } else {
-      $("strip").parentNode.insertBefore($("tallyWrap"), $("filterBar"));
-    }
+    $("tallyWrap").innerHTML = tallyHtml || `<div class="card" style="text-align:center; color:var(--muted);">Scan a till report first to view Summary &amp; Tally.</div>`;
 
     document.querySelectorAll("[data-qtag],[data-qchip],[data-qtype]").forEach((el) => {
       el.onclick = () => {
@@ -559,6 +588,7 @@
         } else {
           state.quickTag = qt; state.chipFilter = qc; state.typeFilter = qy;
         }
+        setTab("RESULTS");
         render();
       };
     });
@@ -602,6 +632,9 @@
         if (state.quickTag === "GAMING" && !isGaming(`${i.name} ${i.detail}`)) return false;
         else if (state.quickTag === "EVO" && !isEvo(i)) return false;
         else if (state.quickTag === "CB_PLUS" && !isCbPlusItem(i)) return false;
+        else if (state.quickTag === "BRAND:Chromebook" && !(i.chip === "INTEL" && i.os === "CHROMEBOOK")) return false;
+        else if (state.quickTag === "BRAND:Googlebook" && !(i.chip === "INTEL" && i.os === "GOOGLEBOOK")) return false;
+        else if (state.quickTag.startsWith("BRAND:") && (detectBrand(`${i.name} ${i.model}`) !== state.quickTag.slice(6) || i.os === "CHROMEBOOK" || i.os === "GOOGLEBOOK")) return false;
         else if (state.quickTag.startsWith("TIER:") && intelTier(`${i.detail} ${i.name}`) !== state.quickTag.slice(5)) return false;
         else if (state.quickTag.startsWith("CPU:") && (i.detail || "") !== state.quickTag.slice(4)) return false;
       }
@@ -650,6 +683,35 @@
         saveAndRender();
       };
     });
+
+    $("savedList").innerHTML = state.history.length
+      ? state.history.map((h) => `
+        <div class="row-card" style="cursor:pointer;" data-load-hist="${h.id}">
+          <div class="row-main">
+            <div class="row-title">${h.label}</div>
+            <div class="row-sub">${h.units} devices</div>
+          </div>
+          <button class="btn" data-del-hist="${h.id}" type="button">Delete</button>
+        </div>
+      `).join("")
+      : `<div class="card" style="text-align:center; color:var(--muted);">No saved scans yet.</div>`;
+
+    document.querySelectorAll("[data-load-hist]").forEach((el) => {
+      el.onclick = (e) => {
+        if (e.target && e.target.hasAttribute("data-del-hist")) return;
+        const hit = state.history.find((h) => h.id === el.getAttribute("data-load-hist"));
+        if (hit) { state.items = hit.items; setTab("RESULTS"); render(); }
+      };
+    });
+    document.querySelectorAll("[data-del-hist]").forEach((el) => {
+      el.onclick = () => {
+        const id = el.getAttribute("data-del-hist");
+        state.history = state.history.filter((h) => h.id !== id);
+        localStorage.setItem("wmj_history", JSON.stringify(state.history));
+        render();
+      };
+    });
+    setTab(state.activeTab);
   }
 
   $("photoInput").onchange = async (e) => {
@@ -674,7 +736,8 @@
     state.items = Array.from(bySku.values());
     const devs = state.items.filter((i) => !i.nonDevice);
     setStatus(`Scanned ${devs.length} devices.`);
-    saveAndRender();
+    saveAndRender(files.length > 1 ? `AI Vision (${files.length} Photos)` : "AI Vision Scan");
+    setTab("RESULTS");
   };
 
   $("pasteBtn").onclick = () => $("pasteModal").classList.add("open");
@@ -702,7 +765,8 @@
     state.items = Array.from(bySku.values());
     $("pasteModal").classList.remove("open");
     setStatus(`Parsed ${state.items.filter((i) => !i.nonDevice).length} devices.`);
-    saveAndRender();
+    saveAndRender("Pasted Text");
+    setTab("RESULTS");
   };
 
   $("skuBtn").onclick = () => {
@@ -757,6 +821,10 @@
     if (navigator.share) await navigator.share({ title: "Wo Men Ji Summary", text: txt }).catch(() => {});
     else { await navigator.clipboard.writeText(txt).catch(() => {}); setStatus("Copied summary to clipboard."); }
   };
+
+  document.querySelectorAll("[data-nav]").forEach((b) => {
+    b.onclick = () => setTab(b.getAttribute("data-nav"));
+  });
 
   render();
   syncRemoteSkus(true);

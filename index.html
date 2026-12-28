@@ -43,8 +43,24 @@
     body {
       margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
       background: var(--bg); color: var(--fg);
-      padding: env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 24px) 12px;
+      padding: env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 84px) 12px;
       max-width: 1080px; margin-inline: auto;
+    }
+    .hidden { display: none !important; }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(env(safe-area-inset-bottom) + 6px) 8px;
+      gap: 4px;
+    }
+    .nav-btn {
+      background: transparent; border: none; border-radius: 999px;
+      padding: 8px 4px; font-size: 12px; font-weight: 700; color: var(--muted);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-btn.active {
+      background: var(--intel-bg); color: var(--intel-fg);
     }
     .topbar { display: flex; align-items: center; gap: 8px; padding: 10px 0; flex-wrap: wrap; }
     .topbar h1 { margin: 0; font-size: 20px; font-weight: 800; flex: 1; min-width: 140px; }
@@ -101,7 +117,7 @@
       width: 100%; background: var(--card); border: 1px solid var(--border);
       border-radius: 999px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px;
     }
-    .tally-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+    .tally-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 8px 0; }
     .kpi { background: rgba(255,255,255,0.45); border-radius: 10px; padding: 7px 9px; }
     html.dark .kpi { background: rgba(0,0,0,0.28); }
     .kpi .k { font-size: 11px; opacity: 0.78; }
@@ -132,30 +148,49 @@
     <button id="themeBtn" class="btn" type="button">Theme</button>
     <button id="syncBtn" class="btn" type="button">Sync SKUs</button>
     <button id="settingsBtn" class="btn" type="button">API Key</button>
-    <button id="csvBtn" class="btn" type="button">CSV</button>
-    <button id="exportBtn" class="btn" type="button">Share</button>
   </div>
 
-  <div class="card">
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <label class="btn btn-primary" style="flex:1; justify-content:center;">
-        Scan Till Photo(s)
-        <input id="photoInput" type="file" accept="image/*" multiple hidden />
-      </label>
-      <button id="pasteBtn" class="btn" type="button">Paste Text</button>
-      <button id="skuBtn" class="btn" type="button">+ SKU</button>
+  <div id="tabScan">
+    <div class="card">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <label class="btn btn-primary" style="flex:1; justify-content:center;">
+          Scan Till Photo(s)
+          <input id="photoInput" type="file" accept="image/*" multiple hidden />
+        </label>
+        <button id="pasteBtn" class="btn" type="button">Paste Text</button>
+        <button id="skuBtn" class="btn" type="button">+ SKU</button>
+      </div>
+      <div id="statusBar" style="font-size:12px; color:var(--muted); margin-top:8px;">Ready — 158 verified Best Buy CA SKUs with exact .99 retail pricing.</div>
+      <div id="progWrap" class="progress" style="display:none;"><div id="progFill" style="width:0%"></div></div>
     </div>
-    <div id="statusBar" style="font-size:12px; color:var(--muted); margin-top:8px;">Ready — 158 verified Best Buy CA SKUs with exact .99 retail pricing.</div>
-    <div id="progWrap" class="progress" style="display:none;"><div id="progFill" style="width:0%"></div></div>
   </div>
 
-  <div id="stripBar" class="strip-bar" style="display:none;"></div>
-  <div id="strip" class="strip"></div>
-  <div id="tallyWrap"></div>
+  <div id="tabResults" class="hidden">
+    <div id="stripBar" class="strip-bar" style="display:none;"></div>
+    <div id="strip" class="strip"></div>
+    <div class="filters" id="filterBar"></div>
+    <input id="searchBox" class="search" type="search" placeholder="Filter SKU, model, or processor…" />
+    <div id="resultsList"></div>
+  </div>
 
-  <div class="filters" id="filterBar"></div>
-  <input id="searchBox" class="search" type="search" placeholder="Filter SKU, model, or processor…" />
-  <div id="resultsList"></div>
+  <div id="tabSummary" class="hidden">
+    <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <button id="exportBtn" class="btn" style="flex:1; justify-content:center;" type="button">Share Summary</button>
+      <button id="csvBtn" class="btn" style="flex:1; justify-content:center;" type="button">Export CSV</button>
+    </div>
+    <div id="tallyWrap"></div>
+  </div>
+
+  <div id="tabSaved" class="hidden">
+    <div id="savedList"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-nav="SCAN" type="button"><span>📷</span><span>Scan</span></button>
+    <button class="nav-btn" data-nav="RESULTS" type="button"><span>📋</span><span>Results</span></button>
+    <button class="nav-btn" data-nav="SUMMARY" type="button"><span>📊</span><span>Summary</span></button>
+    <button class="nav-btn" data-nav="SAVED" type="button"><span>🕒</span><span>Saved</span></button>
+  </nav>
 
   <div id="pasteModal" class="modal-bg">
     <div class="modal">
