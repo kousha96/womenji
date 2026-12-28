@@ -108,6 +108,15 @@ window.VERIFIED_SKUS = {
     "os": "MACBOOK",
     "price": 1839.99
   },
+  "19790698": {
+    "sku": "19790698",
+    "name": "Apple MacBook Air 15.3\" Silver (MDV94LL/A)",
+    "model": "MDV94LL/A",
+    "chip": "APPLE",
+    "detail": "Apple M5",
+    "os": "MACBOOK",
+    "price": 1839.99
+  },
   "19790682": {
     "sku": "19790682",
     "name": "Apple MacBook Air 15.3\" (MDVF4LL/A)",
@@ -287,6 +296,15 @@ window.VERIFIED_SKUS = {
     "detail": "Intel Core Ultra 9 290HX Plus",
     "os": "WINDOWS",
     "price": 3399.99
+  },
+  "19817322": {
+    "sku": "19817322",
+    "name": "HP OmniBook X 17.3\" Gaming (17-dd1008ca)",
+    "model": "17-dd1008ca",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 7 356H",
+    "os": "WINDOWS",
+    "price": 2899.99
   },
   "20074106": {
     "sku": "20074106",
@@ -476,6 +494,24 @@ window.VERIFIED_SKUS = {
     "detail": "Intel Core 7 350",
     "os": "WINDOWS",
     "price": 749.99
+  },
+  "19940875": {
+    "sku": "19940875",
+    "name": "Lenovo IdeaPad Slim 3i 15.3\" (83RR00LRCF)",
+    "model": "83RR00LRCF",
+    "chip": "INTEL",
+    "detail": "Intel Core 5 320",
+    "os": "WINDOWS",
+    "price": 499.99
+  },
+  "19987347": {
+    "sku": "19987347",
+    "name": "Lenovo IdeaPad Slim 3i 15.3\" (83RR00NWCF)",
+    "model": "83RR00NWCF",
+    "chip": "INTEL",
+    "detail": "Intel Core 5 320",
+    "os": "WINDOWS",
+    "price": 499.99
   },
   "19440874": {
     "sku": "19440874",
@@ -1062,6 +1098,24 @@ window.VERIFIED_SKUS = {
     "os": "WINDOWS",
     "price": 999.99
   },
+  "19994917": {
+    "sku": "19994917",
+    "name": "ASUS Zenbook A14 (UX3480QA-BH52-CB)",
+    "model": "UX3480QA-BH52-CB",
+    "chip": "SNAPDRAGON",
+    "detail": "Snapdragon X X1-26-100",
+    "os": "WINDOWS",
+    "price": 1199.99
+  },
+  "19767602": {
+    "sku": "19767602",
+    "name": "Lenovo IdeaPad Slim 3x (83N30067CF)",
+    "model": "83N30067CF",
+    "chip": "SNAPDRAGON",
+    "detail": "Snapdragon X X1-26-100",
+    "os": "WINDOWS",
+    "price": 899.99
+  },
   "19994940": {
     "sku": "19994940",
     "name": "HP OmniBook 3 14\" (14-hz0030ca)",
@@ -1242,6 +1296,24 @@ window.VERIFIED_SKUS = {
     "os": "CHROMEBOOK",
     "price": 399.99
   },
+  "20183823": {
+    "sku": "20183823",
+    "name": "Lenovo Chromebook Open Box (83SX0004CF)",
+    "model": "83SX0004CF",
+    "chip": "MEDIATEK",
+    "detail": "MediaTek Kompanio 540",
+    "os": "CHROMEBOOK",
+    "price": 399.99
+  },
+  "20099718": {
+    "sku": "20099718",
+    "name": "ASUS Googlebook 14 3K OLED (CX9406CAA-BBU71T-CB)",
+    "model": "CX9406CAA-BBU71T-CB",
+    "chip": "INTEL",
+    "detail": "Intel Core Ultra 7 355",
+    "os": "GOOGLEBOOK",
+    "price": 1699.99
+  },
   "19802023": {
     "sku": "19802023",
     "name": "Acer Chromebook 315 (CB315-8H-89PB)",
@@ -1367,6 +1439,33 @@ window.VERIFIED_SKUS = {
     "detail": "Intel Core i5-14400",
     "os": "WINDOWS",
     "price": 899.99
+  },
+  "17935150": {
+    "sku": "17935150",
+    "name": "Acer Aspire Tower Desktop (TC-1785-EB11)",
+    "model": "TC-1785-EB11",
+    "chip": "INTEL",
+    "detail": "Intel Core i5-14400",
+    "os": "WINDOWS",
+    "price": 599.99
+  },
+  "19583639": {
+    "sku": "19583639",
+    "name": "Acer Aspire All-in-One 27\" Desktop (C27-2G-EB13)",
+    "model": "Acer C27-2G-EB13",
+    "chip": "AMD",
+    "detail": "AMD Ryzen 7 5825U",
+    "os": "WINDOWS",
+    "price": 1049.99
+  },
+  "18617995": {
+    "sku": "18617995",
+    "name": "Apple iMac 24\" Blue EN (M4 / 16GB / 256GB)",
+    "model": "IMACM4 BL 16G 256 EN",
+    "chip": "APPLE",
+    "detail": "Apple M4",
+    "os": "MACBOOK",
+    "price": 1599.99
   },
   "20250227": {
     "sku": "20250227",

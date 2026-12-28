@@ -1,6 +1,6 @@
 {
-  "versionCode": 45,
-  "versionName": "4.9.10",
+  "versionCode": 46,
+  "versionName": "4.9.11",
   "apkUrl": "https://github.com/kousha96/womenji/releases/latest/download/WoMenJi.apk",
-  "notes": "Intel Summary now shows Googlebook in its own separate box below Chromebook (with brand & CPU) whenever present"
+  "notes": "Added 11 newly verified Best Buy CA SKUs (Googlebook 14 Ultra 7, HP OmniBook X 17.3, Lenovo IdeaPad 3i/3x, ASUS Zenbook A14, Acer C27/TC-1785, iMac Blue, MBA Silver) — 169 verified SKUs total"
 }
