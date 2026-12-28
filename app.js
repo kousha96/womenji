@@ -237,9 +237,37 @@
     return { sku, rawDesc: desc, deptClass, name: desc || `Best Buy SKU ${sku}`, chip, detail, os, catalogPrice: 0, qty, amt, retQty, retAmt, netQty, netAmt, gm: Number(r.salesGm || 0), verified: false, nonDevice: false };
   }
 
+  async function callVisionSlice(b64, apiKey, prompt) {
+    for (const model of MODELS) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: "image/jpeg", data: b64 } }] }],
+            generationConfig: {
+              temperature: 0,
+              maxOutputTokens: 8192,
+              responseMimeType: "application/json",
+              ...(model === "gemini-3-flash-preview" ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+            }
+          })
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const txt = (data.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought && p.text).pop()?.text;
+        if (!txt) continue;
+        const cleaned = txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1);
+        const rows = JSON.parse(cleaned).rows;
+        if (Array.isArray(rows) && rows.length > 0) return rows;
+      } catch (_) {}
+    }
+    return null;
+  }
+
   async function sliceAndScanPhoto(file, apiKey) {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+    const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
     const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -247,43 +275,70 @@
     const encodeSlice = (y0, sh) => {
       canvas.width = w; canvas.height = sh;
       ctx.drawImage(bmp, 0, y0 * (bmp.height / h), bmp.width, sh * (bmp.height / h), 0, 0, w, sh);
-      return canvas.toDataURL("image/jpeg", 0.9).split(",")[1];
+      return canvas.toDataURL("image/jpeg", 0.85).split(",")[1];
     };
 
-    const slices = h >= 900
-      ? [encodeSlice(0, Math.round(h * 0.58)), encodeSlice(Math.round(h * 0.42), h - Math.round(h * 0.42))]
-      : [encodeSlice(0, h)];
+    const prompt = `Extract EVERY visible product row from this Best Buy Canada report image as strict JSON (no markdown).
+Ignore summary/total lines from "rows".
+CRITICAL RULES:
+1. Keep every row strictly on its own horizontal line. NEVER mix a SKU, description, or dollar amount from an adjacent row.
+2. Ignore any row that is visibly cut in half at the very top or bottom edge of the crop.
+3. deptClass is Column 1 (e.g. "0007/0001", "0007/0005", "0015/0001", "0015/0009"). Read it carefully — "0007/..." identifies Desktops/iMacs/Mac minis and "0015/0001" identifies Chromebooks & plans.
+4. sku is Column 2 (exact 8 digits, usually starting with 19, 20, 17, 18, 16, or 99).
+5. Transcribe "description" literally as printed on the report. Do NOT guess or invent processor names.
+6. All dollar amounts must be whole integers without commas.
+Return {"rows":[{"deptClass":"0015/0001","sku":"19922392","description":"Acer R725T-89NW","salesQty":1,"salesAmount":350,"salesGm":2,"returnQty":0,"returnAmount":0,"netQty":1,"netAmount":350}]}`;
 
-    const prompt = `Extract EVERY visible product row from this Best Buy Canada report image as strict JSON. Ignore total lines. Read deptClass carefully ("0007/..." for desktops, "0015/0001" for Chromebooks). Transcribe "description" literally as printed; do NOT guess processor names. Return {"rows":[{"deptClass":"0015/0001","sku":"19922392","description":"Acer R725T-89NW","salesQty":1,"salesAmount":350,"salesGm":2,"returnQty":0,"returnAmount":0,"netQty":1,"netAmount":350}]}`;
-
-    const results = await Promise.all(slices.map(async (b64) => {
-      for (const model of MODELS) {
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: "image/jpeg", data: b64 } }] }],
-              generationConfig: {
-                temperature: 0,
-                maxOutputTokens: 8192,
-                responseMimeType: "application/json",
-                ...(model === "gemini-3-flash-preview" ? { thinkingConfig: { thinkingBudget: 0 } } : {})
-              }
-            })
-          });
-          if (!res.ok) continue;
-          const data = await res.json();
-          const txt = (data.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought && p.text).pop()?.text;
-          if (!txt) continue;
-          const cleaned = txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1);
-          return JSON.parse(cleaned).rows || [];
-        } catch (_) {}
+    try {
+      if (h >= 900) {
+        const s1 = encodeSlice(0, Math.round(h * 0.58));
+        const s2 = encodeSlice(Math.round(h * 0.42), h - Math.round(h * 0.42));
+        let [r1, r2] = await Promise.all([callVisionSlice(s1, apiKey, prompt), callVisionSlice(s2, apiKey, prompt)]);
+        if (!r1) r1 = await callVisionSlice(s1, apiKey, prompt);
+        if (!r2) r2 = await callVisionSlice(s2, apiKey, prompt);
+        if (r1 && r2) return [...r1, ...r2];
       }
-      return [];
-    }));
-    bmp.close();
-    return results.flat();
+      const full = encodeSlice(0, h);
+      return (await callVisionSlice(full, apiKey, prompt)) || [];
+    } finally {
+      bmp.close();
+    }
+  }
+
+  async function lookupUnknownViaGoogle(item, apiKey) {
+    try {
+      const prompt = `Find the exact Best Buy Canada product listing for Web Code / SKU "${item.sku}" (till description: "${item.rawDesc || item.name}"). Return ONLY strict JSON: {"title":"exact product title","processor":"exact processor e.g. Intel Core Ultra 7 255HX","price":0.0}. If unconfirmed, return {"title":"","processor":"","price":0.0}.`;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          tools: [{ google_search: {} }],
+          generationConfig: { temperature: 0, maxOutputTokens: 512 }
+        })
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const txt = (data.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought && p.text).pop()?.text;
+      if (!txt) return null;
+      const obj = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+      if (!obj.title || obj.title.length < 6) return null;
+      const combined = `${obj.title} ${obj.processor || ""}`.toUpperCase();
+      let chip = item.chip;
+      if (/APPLE|MACBOOK|IMAC|MAC MINI|\bM[1-9]\b|A18\s*PRO/.test(combined)) chip = "APPLE";
+      else if (/INTEL|CORE\s*ULTRA|CORE\s*[3579]|CORE\s*I[3579]|CELERON|PENTIUM|\bN\d{2,3}\b/.test(combined)) chip = "INTEL";
+      else if (/AMD|RYZEN|ATHLON/.test(combined)) chip = "AMD";
+      else if (/SNAPDRAGON|QUALCOMM/.test(combined)) chip = "SNAPDRAGON";
+      else if (/MEDIATEK|KOMPANIO/.test(combined)) chip = "MEDIATEK";
+      let os = item.os;
+      if (/CHROMEBOOK/.test(combined)) os = "CHROMEBOOK";
+      else if (/GOOGLEBOOK/.test(combined)) os = "GOOGLEBOOK";
+      else if (chip === "APPLE") os = "MACBOOK";
+      else if (chip !== "UNKNOWN") os = "WINDOWS";
+      return { ...item, name: obj.title, chip, detail: obj.processor || item.detail, os, catalogPrice: Number(obj.price) || item.catalogPrice || 0 };
+    } catch (_) {
+      return null;
+    }
   }
 
   function renderIntelCard(devices) {
@@ -737,18 +792,32 @@
       setStatus("Enter your Gemini API key in AI Vision settings to scan photos.");
       return;
     }
+    setStatus(`Scanning ${files.length} photo(s) in parallel…`, 0.1);
+    let done = 0;
+    const allRowArrays = await Promise.all(files.map(async (f) => {
+      const rows = await sliceAndScanPhoto(f, state.apiKey);
+      done++;
+      setStatus(`Read ${done}/${files.length} photo(s)…`, 0.1 + (done / files.length) * 0.65);
+      return rows;
+    }));
     const bySku = new Map();
-    for (let i = 0; i < files.length; i++) {
-      setStatus(`Scanning photo ${i + 1} of ${files.length}…`, (i + 0.3) / files.length);
-      const rows = await sliceAndScanPhoto(files[i], state.apiKey);
-      rows.forEach((r) => {
+    for (const rows of allRowArrays) {
+      for (const r of rows) {
         const item = classifyRawRow(r);
         if (item.sku.length === 8 && (!bySku.has(item.sku) || item.amt > bySku.get(item.sku).amt)) {
           bySku.set(item.sku, item);
         }
-      });
+      }
     }
-    state.items = Array.from(bySku.values());
+    let items = Array.from(bySku.values());
+    const unknowns = items.filter((i) => !i.nonDevice && (i.chip === "UNKNOWN" || (i.detail || "").includes("Check Best Buy")));
+    if (unknowns.length > 0) {
+      setStatus(`Verifying ${unknowns.length} SKU(s) via Google Search…`, 0.85);
+      const looked = await Promise.all(unknowns.slice(0, 8).map((u) => lookupUnknownViaGoogle(u, state.apiKey)));
+      const byLooked = new Map(looked.filter(Boolean).map((x) => [x.sku, x]));
+      items = items.map((it) => byLooked.get(it.sku) || it);
+    }
+    state.items = items;
     const devs = state.items.filter((i) => !i.nonDevice);
     setStatus(`Scanned ${devs.length} devices.`);
     saveAndRender(files.length > 1 ? `AI Vision (${files.length} Photos)` : "AI Vision Scan");
