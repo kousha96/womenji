@@ -335,7 +335,16 @@ Return {"rows":[{"deptClass":"0015/0001","sku":"19922392","description":"Acer R7
       else if (/GOOGLEBOOK/.test(combined)) os = "GOOGLEBOOK";
       else if (chip === "APPLE") os = "MACBOOK";
       else if (chip !== "UNKNOWN") os = "WINDOWS";
-      return { ...item, name: obj.title, chip, detail: obj.processor || item.detail, os, catalogPrice: Number(obj.price) || item.catalogPrice || 0 };
+      const detail = obj.processor || item.detail;
+      const price = Number(obj.price) || item.catalogPrice || 0;
+      if (chip !== "UNKNOWN" && detail && !detail.includes("Check Best Buy")) {
+        const learned = { sku: item.sku, name: obj.title, model: item.rawDesc || "", chip, detail, os, price };
+        SKUS[item.sku] = learned;
+        const remoteMap = JSON.parse(localStorage.getItem("wmj_remote_skus") || "{}");
+        remoteMap[item.sku] = learned;
+        localStorage.setItem("wmj_remote_skus", JSON.stringify(remoteMap));
+      }
+      return { ...item, name: obj.title, chip, detail, os, catalogPrice: price };
     } catch (_) {
       return null;
     }
@@ -813,7 +822,7 @@ Return {"rows":[{"deptClass":"0015/0001","sku":"19922392","description":"Acer R7
     const unknowns = items.filter((i) => !i.nonDevice && (i.chip === "UNKNOWN" || (i.detail || "").includes("Check Best Buy")));
     if (unknowns.length > 0) {
       setStatus(`Verifying ${unknowns.length} SKU(s) via Google Search…`, 0.85);
-      const looked = await Promise.all(unknowns.slice(0, 8).map((u) => lookupUnknownViaGoogle(u, state.apiKey)));
+      const looked = await Promise.all(unknowns.slice(0, 25).map((u) => lookupUnknownViaGoogle(u, state.apiKey)));
       const byLooked = new Map(looked.filter(Boolean).map((x) => [x.sku, x]));
       items = items.map((it) => byLooked.get(it.sku) || it);
     }
